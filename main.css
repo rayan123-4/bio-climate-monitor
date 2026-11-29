@@ -14,7 +14,13 @@ body {
     font-family: 'Inter', sans-serif;
 }
 
-/*TOP PART - title and search bar*/
+.all-boxes {
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+    padding: 10px;
+}
+
+/*TOP BAR PART - title and search bar:*/
 .top-bar {
     border-radius: 12px;
     height: auto;
@@ -58,4 +64,47 @@ body {
 
 .top-bar button:hover {
     transform: scale(1.1);
+}
+
+/*CURRENT WEATHER PART:*/
+
+.current-weather-grid {
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+}
+
+.current-weather {
+    border-radius: 12px;
+    height: auto;
+    padding: 0 4px 12px;
+    background: var(--part);
+}
+
+.current-weather h2 {
+    margin-left: 10px;
+}
+
+.temp,
+.humid,
+.wind-speed,
+.uv-index {
+    border-radius: 8px;
+    font-size: 1.20rem;
+    background: var(--card);
+    color: var(--text);
+    border: none;
+    margin: 5px;
+}
+
+.current-weather-grid p {
+    margin-left: 10px;
+    margin-top: 10px;
+    filter: brightness(0.75);
+}
+
+.current-weather-grid h3 {
+    margin-left: 10px;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    margin-top: -10px;
 }
