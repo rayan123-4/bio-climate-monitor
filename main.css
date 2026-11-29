@@ -1,0 +1,61 @@
+/*bio-climate-monitor CSS*/
+
+:root {
+    --background: #000000;
+    --part: #172C3A;
+    --card: #294252;
+    --button: #16835E;
+    --text: #FFFFFF;
+}
+
+body {
+    background: #000;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+}
+
+/*TOP PART - title and search bar*/
+.top-part {
+    border-radius: 12px;
+    height: auto;
+    padding: 0 4px 12px;
+    background: var(--part);
+}
+
+.top-part h1 {
+    margin-left: 10px;
+    padding-top: 20px;
+    margin-bottom: 15px;
+}
+
+.top-part input {
+    border-radius: 8px;
+    height: 40px;
+    font-size: 1.20rem;
+    margin-left: 10px;
+    margin-right: 10px;
+    background: var(--card);
+    color: var(--text);
+    border: none;
+}
+
+.city-search {
+    display: grid;
+    grid-template-columns: 1fr auto;
+}
+
+.top-part button {
+    cursor: pointer;
+    border-radius: 8px;
+    width: 60px;
+    height: 45px;
+    margin-right: 5px;
+    background: var(--button);
+    color: var(--text);
+    border: none;
+    transition: transform 0.3s ease-in-out;
+}
+
+.top-part button:hover {
+    transform: scale(1.1);
+}
