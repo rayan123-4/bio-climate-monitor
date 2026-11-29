@@ -9,26 +9,26 @@
 }
 
 body {
-    background: #000;
+    background: var(--background);
     color: var(--text);
     font-family: 'Inter', sans-serif;
 }
 
 /*TOP PART - title and search bar*/
-.top-part {
+.top-bar {
     border-radius: 12px;
     height: auto;
     padding: 0 4px 12px;
     background: var(--part);
 }
 
-.top-part h1 {
+.top-bar h1 {
     margin-left: 10px;
     padding-top: 20px;
     margin-bottom: 15px;
 }
 
-.top-part input {
+.top-bar input {
     border-radius: 8px;
     height: 40px;
     font-size: 1.20rem;
@@ -44,7 +44,7 @@ body {
     grid-template-columns: 1fr auto;
 }
 
-.top-part button {
+.top-bar button {
     cursor: pointer;
     border-radius: 8px;
     width: 60px;
@@ -56,6 +56,6 @@ body {
     transition: transform 0.3s ease-in-out;
 }
 
-.top-part button:hover {
+.top-bar button:hover {
     transform: scale(1.1);
 }
