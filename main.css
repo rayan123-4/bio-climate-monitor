@@ -85,6 +85,15 @@ body {
     margin-left: 10px;
 }
 
+.current-weather img {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    margin-left: auto;
+    margin-top: -90px;
+    padding: 10px;
+}
+
 .temp,
 .humid,
 .wind-speed,
