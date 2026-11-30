@@ -110,7 +110,7 @@ async function checkWeather(latitude, longitude) {
         }
 
 // 7 day weather forecast chart.
-weatherChart =  new Chart ("myChart", {
+weatherChart = new Chart ("myChart", {
     type: "line",
     data: {
         labels: forecastTime,
