@@ -1,14 +1,19 @@
-// bio-climate-monitor JAVASCRIPT
+// bio-climate-monitor JAVASCRIPT.
 
+// Api Url's.
 const cityApiUrl = "https://geocoding-api.open-meteo.com/v1/search";
 const weatherApiUrl = "https://api.open-meteo.com/v1/forecast";
 
+// HTML displays.
 const searchBox = document.querySelector("#CityInput");
 const searchBtn = document.querySelector("#SearchButton");
 const weatherIcon = document.querySelector("#WeatherIcon");
 const tempResult = document.querySelector(".temp-result");
 
-// Weather icons.
+// Store chart so we can remove before creating new, to stop the double overlapping chart glitch.
+let weatherChart = null;
+
+// Weather condition icons.
 const weatherIcons = {
     0: "Images/sun.png",
     1: "Images/sun.png",
@@ -70,12 +75,21 @@ async function checkWeather(latitude, longitude) {
 
      try {
 
-        const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=uv_index&format=json`);
+        // Api response data.
+        const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=uv_index&daily=temperature_2m_max,temperature_2m_min&format=json`);
         const data = await response.json();
 
+        // Variables for the chart min/max temperatures, and the dates.
+        const maxTemp = data.daily.temperature_2m_max;
+        const minTemp = data.daily.temperature_2m_min;
+        const forecastTime = data.daily.time;
+
+        // Variables for the icon to change based on the weather conditions
         const weatherCode = data.current.weather_code
         const iconPath = weatherIcons[weatherCode]
         weatherIcon.src = iconPath;
+
+        // The Weather data information.
         tempResult.textContent =  Math.round(data.current.temperature_2m) + "°c"; // temp
         document.querySelector(".humid-result").textContent =  data.current.relative_humidity_2m + "%"; // humid
         document.querySelector(".wind-speed-result").textContent =  data.current.wind_speed_10m + "km/h"; // windspeed
@@ -90,42 +104,25 @@ async function checkWeather(latitude, longitude) {
             tempResult.style.color = "#F28B82";
        }
 
-     } catch (error) {
-        alert(error.message);
-     }
-}
-
-// Search can use enter and the displayed button.
-searchBtn.addEventListener("click", (event) => {
-    event.preventDefault()
-    checkCity(searchBox.value);
-});
-
-searchBox.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-        event.preventDefault()
-        checkCity(searchBox.value);
-    }
-});
-
+       // Destroying the chart, to prevent the double overlapping chart glitch.
+       if (weatherChart) {
+            weatherChart.destroy();
+        }
 
 // 7 day weather forecast chart.
-
-const xValues = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-
-new Chart ("myChart", {
+weatherChart = new Chart ("myChart", {
     type: "line",
     data: {
-        labels: xValues,
+        labels: forecastTime,
         datasets: [{
             label: "Max Temp",
             borderColor: "red",
-            data: [22, 25, 19, 21, 24, 20, 23],
+            data: maxTemp,
             fill: false,
         }, {
             label: "Min Temp",
             borderColor: "blue",
-            data: [14, 16, 12, 13, 15, 11, 14],
+            data: minTemp,
             fill: false,
         }]
     },
@@ -157,4 +154,23 @@ new Chart ("myChart", {
         }]
     }
 }
+});
+
+
+     } catch (error) {
+        alert(error.message);
+     }
+}
+
+// Search can use enter and the displayed button.
+searchBtn.addEventListener("click", (event) => {
+    event.preventDefault()
+    checkCity(searchBox.value);
+});
+
+searchBox.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        event.preventDefault()
+        checkCity(searchBox.value);
+    }
 });
