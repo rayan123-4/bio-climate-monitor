@@ -6,6 +6,7 @@ const weatherApiUrl = "https://api.open-meteo.com/v1/forecast";
 const searchBox = document.querySelector("#CityInput");
 const searchBtn = document.querySelector("#SearchButton");
 const weatherIcon = document.querySelector("#WeatherIcon");
+const tempResult = document.querySelector(".temp-result");
 
 // Weather icons.
 const weatherIcons = {
@@ -75,10 +76,19 @@ async function checkWeather(latitude, longitude) {
         const weatherCode = data.current.weather_code
         const iconPath = weatherIcons[weatherCode]
         weatherIcon.src = iconPath;
-        document.querySelector(".temp-result").textContent =  Math.round(data.current.temperature_2m) + "°c"; // temp
+        tempResult.textContent =  Math.round(data.current.temperature_2m) + "°c"; // temp
         document.querySelector(".humid-result").textContent =  data.current.relative_humidity_2m + "%"; // humid
         document.querySelector(".wind-speed-result").textContent =  data.current.wind_speed_10m + "km/h"; // windspeed
         document.querySelector(".uv-index-result").textContent = data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")] // uv index
+
+        // If statements for changing the text to a color based on the temperature.
+        if (Math.round(data.current.temperature_2m) < 15) {
+            tempResult.style.color = "#72BCE8";
+        }
+
+        if (Math.round(data.current.temperature_2m) > 25) {
+            tempResult.style.color = "#F28B82";
+       }
 
      } catch (error) {
         alert(error.message);
@@ -97,6 +107,3 @@ searchBox.addEventListener("keydown", (event) => {
         checkCity(searchBox.value);
     }
 });
-
-
-
