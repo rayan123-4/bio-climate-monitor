@@ -1,14 +1,45 @@
 // bio-climate-monitor JAVASCRIPT
 
-// City search
-
 const cityApiUrl = "https://geocoding-api.open-meteo.com/v1/search";
 const weatherApiUrl = "https://api.open-meteo.com/v1/forecast";
 
 const searchBox = document.querySelector("#CityInput");
-const searchBtn = document.querySelector("#SearchButton")
+const searchBtn = document.querySelector("#SearchButton");
+const weatherIcon = document.querySelector("#WeatherIcon");
 
-// Waiting for api's response to return the correct data.
+// Weather icons.
+const weatherIcons = {
+    0: "Images/sun.png",
+    1: "Images/sun.png",
+    2: "Images/partly-cloudy.png",
+    3: "Images/cloudy.png",
+    45: "Images/fog.png",
+    48: "Images/fog.png",
+    51: "Images/drizzle.png",
+    53: "Images/drizzle.png",
+    55: "Images/drizzle.png",
+    56: "Images/drizzle.png",
+    57: "Images/drizzle.png",
+    61: "Images/shower.png",
+    63: "Images/shower.png",
+    65: "Images/shower.png",
+    66: "Images/shower.png",
+    67: "Images/shower.png",
+    71: "Images/snow.png",
+    73: "Images/snow.png",
+    75: "Images/snow.png",
+    77: "Images/snow.png",
+    80: "Images/shower.png",
+    81: "Images/shower.png",
+    82: "Images/shower.png",
+    85: "Images/snow-showers.png",
+    86: "Images/snow-showers.png",
+    95: "Images/thunderstorm.png",
+    96: "Images/hail.png",
+    99: "Images/hail.png"
+};
+
+// City search api function.
 async function checkCity(city) {
     if (!city.trim()) {
         alert("Please enter a city name.");
@@ -33,13 +64,17 @@ async function checkCity(city) {
     }
 }
 
+// Weather result api function.
 async function checkWeather(latitude, longitude) {
 
      try {
 
-        const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&hourly=uv_index&format=json`);
+        const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=uv_index&format=json`);
         const data = await response.json();
 
+        const weatherCode = data.current.weather_code
+        const iconPath = weatherIcons[weatherCode]
+        weatherIcon.src = iconPath;
         document.querySelector(".temp-result").textContent =  Math.round(data.current.temperature_2m) + "°c"; // temp
         document.querySelector(".humid-result").textContent =  data.current.relative_humidity_2m + "%"; // humid
         document.querySelector(".wind-speed-result").textContent =  data.current.wind_speed_10m + "km/h"; // windspeed

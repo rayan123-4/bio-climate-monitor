@@ -1,7 +1,7 @@
 /*bio-climate-monitor CSS*/
 
 :root {
-    --background: #000000;
+    --background: #0D141A;
     --part: #172C3A;
     --card: #294252;
     --button: #16835E;
@@ -78,6 +78,7 @@ body {
     height: auto;
     padding: 0 4px 12px;
     background: var(--part);
+    margin-left: -10px;
 }
 
 .current-weather h2 {
