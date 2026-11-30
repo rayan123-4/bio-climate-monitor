@@ -107,3 +107,54 @@ searchBox.addEventListener("keydown", (event) => {
         checkCity(searchBox.value);
     }
 });
+
+
+// 7 day weather forecast chart.
+
+const xValues = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+
+new Chart ("myChart", {
+    type: "line",
+    data: {
+        labels: xValues,
+        datasets: [{
+            label: "Max Temp",
+            borderColor: "red",
+            data: [22, 25, 19, 21, 24, 20, 23],
+            fill: false,
+        }, {
+            label: "Min Temp",
+            borderColor: "blue",
+            data: [14, 16, 12, 13, 15, 11, 14],
+            fill: false,
+        }]
+    },
+    options: {
+        legend: {display: false},
+        responsive: true,
+        maintainAspectRatio: false,
+        title: {
+            display: true,
+            text: "🔴 Max Temp        🔵 Min Temp",
+            fontColor: "white",
+            fontSize: 16
+        },
+    scales: {
+        yAxes: [{
+            scaleLabel: {
+                    display: true,
+                    labelString: "Temperature (°C)",
+                    fontColor: "white"
+                 },
+            ticks: {
+                fontColor: "white"
+            }
+        }],
+        xAxes: [{
+            ticks: {
+                fontColor: "white"
+            }
+        }]
+    }
+}
+});

@@ -118,3 +118,31 @@ body {
     margin-bottom: 20px;
     margin-top: -10px;
 }
+
+/* 7 Day Weather Forecast Chart:*/
+
+.chart-canvas {
+    background: var(--card);
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    height: 360px;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    margin-left: 5px;
+}
+
+.weather-chart {
+    background: var(--part);
+    border: none;
+    border-radius: 12px;
+    padding: 0 4px 12px;
+    margin-left: 10px;
+    margin-right: -10px;
+}
+
+.weather-chart h2 {
+    margin-left: 10px;
+}
