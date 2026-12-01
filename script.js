@@ -9,6 +9,8 @@ const searchBox = document.querySelector("#CityInput");
 const searchBtn = document.querySelector("#SearchButton");
 const weatherIcon = document.querySelector("#WeatherIcon");
 const tempResult = document.querySelector(".temp-result");
+const chartPlaceholder = document.querySelector(".chart-placeholder");
+const chart = document.querySelector("#myChart");
 
 // Store chart so we can remove before creating new, to stop the double overlapping chart glitch.
 let weatherChart = null;
@@ -155,6 +157,11 @@ weatherChart = new Chart ("myChart", {
     }
 }
 });
+
+        // Placeholder text for the chart, if the chart is not visible.
+        if (chart.style.display === "block") {
+            chartPlaceholder.style.display = "none"
+        }
 
 
      } catch (error) {
