@@ -8,8 +8,8 @@ const weatherApiUrl = "https://api.open-meteo.com/v1/forecast";
 const searchBox = document.querySelector("#CityInput");
 const searchBtn = document.querySelector("#SearchButton");
 const weatherIcon = document.querySelector("#WeatherIcon");
-const tempResult = document.querySelector(".temp-result");
-const chartPlaceholder = document.querySelector(".chart-placeholder");
+const tempResult = document.querySelector("#TempResult");
+const chartPlaceholder = document.querySelector("#ChartPlaceholder");
 const chart = document.querySelector("#myChart");
 
 // Store chart so we can remove before creating new, to stop the double overlapping chart glitch.
@@ -93,9 +93,9 @@ async function checkWeather(latitude, longitude) {
 
         // The Weather data information.
         tempResult.textContent =  Math.round(data.current.temperature_2m) + "°c"; // temp
-        document.querySelector(".humid-result").textContent =  data.current.relative_humidity_2m + "%"; // humid
-        document.querySelector(".wind-speed-result").textContent =  data.current.wind_speed_10m + "km/h"; // windspeed
-        document.querySelector(".uv-index-result").textContent = data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")] // uv index
+        document.querySelector("#HumidResult").textContent =  data.current.relative_humidity_2m + "%"; // humid
+        document.querySelector("#WindSpeed-result").textContent =  data.current.wind_speed_10m + "km/h"; // windspeed
+        document.querySelector("#UvIndex-result").textContent = data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")] // uv index
 
         // If statements for changing the text to a color based on the temperature.
         if (Math.round(data.current.temperature_2m) < 15) {

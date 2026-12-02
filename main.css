@@ -17,7 +17,9 @@ body {
 .all-boxes {
     display: grid;
     grid-template-columns: 2fr 2fr;
-    padding: 10px;
+    padding: 20px;
+    padding-left: 10px;
+    gap: 10px;
 }
 
 /*TOP BAR PART - title and search bar:*/
@@ -125,13 +127,13 @@ body {
     background: var(--card);
     position: relative;
     width: 100%;
-    max-width: 700px;
+    max-width: 695px;
     height: 360px;
     color: white;
     border: none;
     border-radius: 8px;
     padding: 12px;
-    margin-left: 5px;
+    margin: 4px;
 }
 
 .weather-chart {
@@ -140,7 +142,6 @@ body {
     border-radius: 12px;
     padding: 0 4px 12px;
     margin-left: 10px;
-    margin-right: -10px;
 }
 
 .weather-chart h2 {
@@ -151,4 +152,79 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+
+/*Weather insights:*/
+.weather-alert {
+    display: flex;
+    overflow-x: hidden;
+    gap: 15px;
+}
+
+.weather-insights {
+    background: var(--part);
+    border-radius: 12px;
+    padding: 10px;
+    margin-top: 10px;
+    width: 1480px;
+    margin-left: -10px;
+    grid-column: span 2;
+    height: 250px;
+}
+
+.rain-alert,
+.wind-alert,
+.uv-alert,
+.warmest-alert,
+.coldest-alert,
+.perfect-alert {
+    width: 100%;
+    max-width: 456px;
+    background: var(--card);
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 120px;
+    padding: 10px;
+}
+
+.card-swiper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.card-swiper button {
+    border-radius: 50%;
+    width: 64px;
+    height: 64px;
+    font-size: 2rem;
+    font-family: inter;
+    z-index: 2;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: none;
+    padding: 0;
+    color: var(--text);
+    flex-shrink: 0;
+}
+
+.weather-alert img {
+    width: 64px;
+    height: 64px;
+}
+
+.alert-text p {
+    text-align: left;
+    margin: 0;
+    font-size: 1rem;
+}
+
+.alert-text h3 {
+    text-align: left;
+    margin: 0;
+    font-size: 1.5rem;
 }

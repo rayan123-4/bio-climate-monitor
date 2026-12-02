@@ -41,7 +41,7 @@
     </div>
     <div id="UVIndex" class="uv-index">
         <p>UV Index</p>
-        <h3 id="UVindex-Result" class="uv-index-result">--</h3>
+        <h3 id="UvIndex-Result" class="uv-index-result">--</h3>
         <img src="Images/uv.png" alt="uv icon" class="uv-icon">
     </div>
     </div>
@@ -51,12 +51,60 @@
     <h2>7 DAY WEATHER FORECAST</h1>
     <div class="chart-canvas">
     <canvas id="myChart"></canvas>
-    <p class="chart-placeholder">Search for a city to view its 7-day temperature forecast!</p>
+    <p id="ChartPlaceholder" class="chart-placeholder">Search for a city to view its 7-day temperature forecast!</p>
     </div>
 </div>
 
-
-
+<div id="WeatherInsights" class="weather-insights">
+    <h2>WEATHER INSIGHTS</h2>
+    <div id="CardSwiper" class="card-swiper">
+    <button id="LeftButton">❮</button>
+    <div class="weather-alert">
+        <div id="RainAlert" class="rain-alert">
+            <img src="Images/umbrella.png" alt="umbella icon" class="umbrella-icon">
+            <div class="alert-text">
+            <h3>Grab an umbrella!</h3>
+            <p>Rain is expected today.</p>
+        </div>
+        </div>
+        <div id="WindAlert" class="wind-alert">
+            <img src="Images/wind.png" alt="wind icon" class="wind-insight">
+            <div class="alert-text">
+            <h3>It's a windy day!</h3>
+            <p>Wind speeds are high today.</p>
+        </div>
+        </div>
+        <div id="UvAlert" class="uv-alert">
+            <img src="Images/uv.png" alt="uv icon" class="uv-insight">
+            <div class="alert-text">
+            <h3>UV protection needed!</h3>
+            <p>Remember sunscreen, a hat and sun protection.</p>
+        </div>
+        </div>
+        <div id="WarmestAlert" class="warmest-alert">
+            <img src="Images/high-temperature.png" alt="warm temp icon" class="warm-insight">
+            <div class="alert-text">
+            <h3>Warmest day of the week!</h3>
+            <p>Today is the warmest day in this week's forecast.</p>
+        </div>
+        </div>
+        <div id="ColdestAlert" class="coldest-alert">
+             <img src="Images/low-temperature.png" alt="cold temp icon" class="cold-insight">
+             <div class="alert-text">
+            <h3>Coldest day of the week!</h3>
+            <p> Today is the coldest day in this week's forecast.</p>
+        </div>
+        </div>
+        <div id="PerfectAlert" class="perfect-alert">
+            <div class="alert-text">
+            <h3>It's a Perfect day!</h3>
+            <p>Today is most likely a good day!</p>
+        </div>
+        </div>
+    </div>
+    <button id="RightButton">❯</button>
+    </div>
+</div>
 
 
 
