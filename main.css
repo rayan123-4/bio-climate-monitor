@@ -160,6 +160,7 @@ body {
     display: flex;
     overflow-x: hidden;
     gap: 15px;
+    width: 1480px;
 }
 
 .weather-insights {

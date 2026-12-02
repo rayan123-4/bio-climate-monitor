@@ -85,7 +85,7 @@ async function checkWeather(latitude, longitude) {
      try {
 
         // Api response data.
-        const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=uv_index&daily=temperature_2m_max,temperature_2m_min&format=json`);
+        const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=uv_index&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&format=json`);
         const data = await response.json();
 
         // Variables for the chart min/max temperatures, and the dates.
@@ -114,6 +114,12 @@ async function checkWeather(latitude, longitude) {
             uvIndexAlert.style.display = "flex";
         } else {
             uvIndexAlert.style.display = "none";
+        }
+
+        if (data.daily.precipitation_probability_max[0] > 50) {
+            rainAlert.style.display = "flex";
+        } else {
+            rainAlert.style.display = "none"
         }
 
         // If statements for changing the text to a color based on the temperature.
@@ -184,7 +190,6 @@ weatherChart = new Chart ("myChart", {
 
 
      } catch (error) {
-        console.error(error);
         alert(error.message);
      }
 }
