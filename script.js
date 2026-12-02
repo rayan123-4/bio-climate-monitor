@@ -12,6 +12,13 @@ const tempResult = document.querySelector("#TempResult");
 const chartPlaceholder = document.querySelector("#ChartPlaceholder");
 const chart = document.querySelector("#myChart");
 
+// Weather insights cards.
+const rainAlert = document.querySelector("#RainAlert");
+const windAlert = document.querySelector("#WindAlert");
+const uvIndexAlert = document.querySelector("#UvAlert");
+const highTempAlert = document.querySelector("#WarmestAlert");
+const lowTempAlert = document.querySelector("#ColdestAlert");
+
 // Store chart so we can remove before creating new, to stop the double overlapping chart glitch.
 let weatherChart = null;
 
@@ -92,10 +99,22 @@ async function checkWeather(latitude, longitude) {
         weatherIcon.src = iconPath;
 
         // The Weather data information.
-        tempResult.textContent =  Math.round(data.current.temperature_2m) + "°c"; // temp
-        document.querySelector("#HumidResult").textContent =  data.current.relative_humidity_2m + "%"; // humid
-        document.querySelector("#WindSpeed-result").textContent =  data.current.wind_speed_10m + "km/h"; // windspeed
-        document.querySelector("#UvIndex-result").textContent = data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")] // uv index
+        tempResult.textContent = Math.round(data.current.temperature_2m) + "°c"; // temp
+        document.querySelector("#HumidResult").textContent = data.current.relative_humidity_2m + "%"; // humid
+        document.querySelector("#WindSpeedResult").textContent = data.current.wind_speed_10m + "km/h"; // windspeed
+        document.querySelector("#UvIndexResult").textContent = data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")] // uv index
+
+        if (data.current.wind_speed_10m > 30) {
+            windAlert.style.display = "flex";
+        } else {
+            windAlert.style.display = "none";
+        }
+
+        if (data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")] > 3) {
+            uvIndexAlert.style.display = "flex";
+        } else {
+            uvIndexAlert.style.display = "none";
+        }
 
         // If statements for changing the text to a color based on the temperature.
         if (Math.round(data.current.temperature_2m) < 15) {
@@ -165,6 +184,7 @@ weatherChart = new Chart ("myChart", {
 
 
      } catch (error) {
+        console.error(error);
         alert(error.message);
      }
 }

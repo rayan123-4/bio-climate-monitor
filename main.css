@@ -180,7 +180,7 @@ body {
 .coldest-alert,
 .perfect-alert {
     width: 100%;
-    max-width: 456px;
+    max-width: 420px;
     background: var(--card);
     border-radius: 8px;
     flex-shrink: 0;
@@ -189,6 +189,7 @@ body {
     gap: 12px;
     height: 120px;
     padding: 10px;
+    line-height: 1.5;
 }
 
 .card-swiper {
