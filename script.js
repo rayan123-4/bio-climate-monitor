@@ -18,6 +18,15 @@ const windAlert = document.querySelector("#WindAlert");
 const uvIndexAlert = document.querySelector("#UvAlert");
 const highTempAlert = document.querySelector("#WarmestAlert");
 const lowTempAlert = document.querySelector("#ColdestAlert");
+const perfectAlert = document.querySelector("#PerfectAlert");
+
+// For the perfect day if to show it.
+let card1 = false;
+let card2 = false;
+let card3 = false;
+let card4 = false;
+let card5 = false;
+
 
 // Store chart so we can remove before creating new, to stop the double overlapping chart glitch.
 let weatherChart = null;
@@ -82,6 +91,13 @@ async function checkCity(city) {
 // Weather result api function.
 async function checkWeather(latitude, longitude) {
 
+    // To reset the perfect day checker.
+    let card1 = false;
+    let card2 = false;
+    let card3 = false;
+    let card4 = false;
+    let card5 = false;
+
      try {
 
         // Api response data.
@@ -108,18 +124,57 @@ async function checkWeather(latitude, longitude) {
             windAlert.style.display = "flex";
         } else {
             windAlert.style.display = "none";
+            card1 = true;
         }
 
         if (data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")] > 3) {
             uvIndexAlert.style.display = "flex";
         } else {
             uvIndexAlert.style.display = "none";
+            card2 = true;
         }
 
         if (data.daily.precipitation_probability_max[0] > 50) {
             rainAlert.style.display = "flex";
         } else {
-            rainAlert.style.display = "none"
+            rainAlert.style.display = "none";
+            card3 = true;
+        }
+
+        let highestTemp = maxTemp[0];
+
+        for (let i = 1; i < maxTemp.length; i++) {
+            if (maxTemp[i] > highestTemp) {
+                highestTemp = maxTemp[i];
+            }
+        }
+
+        if (highestTemp === maxTemp[0]) {
+            highTempAlert.style.display = "flex";
+        } else {
+            highTempAlert.style.display = "none";
+            card4 = true;
+        }
+
+        let lowestTemp = minTemp[0]
+
+        for (let i = 1; i < minTemp.length; i++) {
+            if (minTemp[i] < lowestTemp) {
+                lowestTemp = minTemp[i];
+            }
+        }
+
+        if (lowestTemp === minTemp[0]) {
+            lowTempAlert.style.display = "flex";
+        } else {
+            lowTempAlert.style.display = "none";
+            card5 = true;
+        }
+
+        if(card1 && card2 && card3 && card4 && card5) {
+            perfectAlert.style.display = "flex";
+        } else {
+            perfectAlert.style.display = "none";
         }
 
         // If statements for changing the text to a color based on the temperature.
