@@ -101,7 +101,7 @@ async function checkWeather(latitude, longitude) {
      try {
 
         // Api response data.
-        const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=uv_index&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&format=json`);
+        const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=uv_index&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&format=json`);
         const data = await response.json();
 
         // Variables for the chart min/max temperatures, and the dates.
@@ -118,7 +118,9 @@ async function checkWeather(latitude, longitude) {
         tempResult.textContent = Math.round(data.current.temperature_2m) + "°c"; // temp
         document.querySelector("#HumidResult").textContent = data.current.relative_humidity_2m + "%"; // humid
         document.querySelector("#WindSpeedResult").textContent = data.current.wind_speed_10m + "km/h"; // windspeed
-        document.querySelector("#UvIndexResult").textContent = data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")] // uv index
+        document.querySelector("#UvIndexResult").textContent = data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]; // uv index
+        document.querySelector("#SunsetResult").textContent = data.daily.sunset[0].split("T")[1];
+        document.querySelector("#SunriseResult").textContent = data.daily.sunrise[0].split("T")[1];
 
                 // If statements for changing the text to a color based on the temperature.
         if (Math.round(data.current.temperature_2m) < 15) {

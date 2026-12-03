@@ -87,9 +87,9 @@ body {
     margin-left: 10px;
 }
 
-.current-weather img {
-    width: 64px;
-    height: 64px;
+.current-weather-grid img {
+    width: 70px;
+    height: 70px;
     display: flex;
     margin-left: auto;
     margin-top: -90px;
@@ -99,9 +99,11 @@ body {
 .temp,
 .humid,
 .wind-speed,
-.uv-index {
+.uv-index,
+.sun-rise,
+.sun-set {
     border-radius: 8px;
-    font-size: 1.20rem;
+    font-size: 1.5rem;
     background: var(--card);
     color: var(--text);
     border: none;
@@ -110,15 +112,67 @@ body {
 
 .current-weather-grid p {
     margin-left: 10px;
-    margin-top: 10px;
+    margin-top: 20px;
+    margin-bottom: 15px;
     filter: brightness(0.75);
 }
 
 .current-weather-grid h3 {
     margin-left: 10px;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    margin-top: -10px;
+}
+
+/*Sunrise/sunset*/
+
+.sunset,
+.sunrise {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-row: 1;
+    margin-left: 70px;
+}
+
+.sun-time-grid {
+    display: grid;
+    grid-template-columns: 2r 2fr;
+}
+
+.sun-time-grid p {
+    display: flex;
+    margin-left: 10px;
+    margin-top: 30px;
+    margin-bottom: -20px;
+    filter: brightness(0.75);
+    font-size: 1.5rem;
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.sun-time-grid h3 {
+    display: flex;
+    margin-left: 10px;
     font-size: 2rem;
     margin-bottom: 20px;
-    margin-top: -10px;
+    margin-top: 25px;
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.sunrise-icon {
+    width: 100px;
+    height: 100px;
+    grid-column: 1;
+    grid-row: span 2;
+}
+
+.sunset-icon {
+    width: 120px;
+    height: 120px;
+    grid-column: 1;
+    grid-row: span 2;
+    margin-top: -5px;
 }
 
 /* 7 Day Weather Forecast Chart:*/
