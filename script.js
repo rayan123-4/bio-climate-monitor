@@ -120,6 +120,15 @@ async function checkWeather(latitude, longitude) {
         document.querySelector("#WindSpeedResult").textContent = data.current.wind_speed_10m + "km/h"; // windspeed
         document.querySelector("#UvIndexResult").textContent = data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")] // uv index
 
+                // If statements for changing the text to a color based on the temperature.
+        if (Math.round(data.current.temperature_2m) < 15) {
+            tempResult.style.color = "#72BCE8";
+        }
+
+        if (Math.round(data.current.temperature_2m) > 25) {
+            tempResult.style.color = "#F28B82";
+       }
+
         if (data.current.wind_speed_10m > 30) {
             windAlert.style.display = "flex";
         } else {
@@ -176,15 +185,6 @@ async function checkWeather(latitude, longitude) {
         } else {
             perfectAlert.style.display = "none";
         }
-
-        // If statements for changing the text to a color based on the temperature.
-        if (Math.round(data.current.temperature_2m) < 15) {
-            tempResult.style.color = "#72BCE8";
-        }
-
-        if (Math.round(data.current.temperature_2m) > 25) {
-            tempResult.style.color = "#F28B82";
-       }
 
        // Destroying the chart, to prevent the double overlapping chart glitch.
        if (weatherChart) {
@@ -260,4 +260,23 @@ searchBox.addEventListener("keydown", (event) => {
         event.preventDefault()
         checkCity(searchBox.value);
     }
+});
+
+// For the weather insights card carousel.
+const cardContainer = document.querySelector("#WeatherAlert");
+const leftButton = document.querySelector("#LeftButton");
+const rightButton = document.querySelector("#RightButton");
+
+rightButton.addEventListener("click", () => {
+    cardContainer.scrollBy({
+        left: 450,
+        behavior: "smooth"
+    });
+});
+
+leftButton.addEventListener("click", () => {
+    cardContainer.scrollBy({
+        left: -450,
+        behavior: "smooth"
+    });
 });

@@ -158,9 +158,17 @@ body {
 /*Weather insights:*/
 .weather-alert {
     display: flex;
-    overflow-x: hidden;
+    flex: 1;
+    min-width: 0;
     gap: 15px;
-    width: 1480px;
+    overflow-x: hidden;
+}
+
+.card-swiper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
 }
 
 .weather-insights {
@@ -181,24 +189,19 @@ body {
 .coldest-alert,
 .perfect-alert {
     width: 100%;
-    max-width: 420px;
+    max-width: 433px;
     background: var(--card);
     border-radius: 8px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     gap: 12px;
-    height: 120px;
+    height: 150px;
     padding: 10px;
     line-height: 1.5;
+    box-sizing: border-box;
 }
 
-.card-swiper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
-}
 
 .card-swiper button {
     border-radius: 50%;
@@ -212,6 +215,7 @@ body {
     padding: 0;
     color: var(--text);
     flex-shrink: 0;
+    cursor: pointer;
 }
 
 .weather-alert img {
