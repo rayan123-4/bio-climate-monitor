@@ -282,3 +282,21 @@ leftButton.addEventListener("click", () => {
         behavior: "smooth"
     });
 });
+
+
+// For switching tabs through the side bar button.
+const weatherTab = document.querySelector("#WeatherBar");
+const earthTab = document.querySelector("#EarthBar");
+const bioTab = document.querySelector("#BioBar");
+
+weatherTab.addEventListener("click", () => {
+    window.location.href = "index.html";
+});
+
+earthTab.addEventListener("click", () => {
+    window.location.href = "earth.html";
+});
+
+bioTab.addEventListener("click", () => {
+    window.location.href = "bio.html";
+});
