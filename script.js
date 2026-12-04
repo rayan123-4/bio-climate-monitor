@@ -271,14 +271,14 @@ const rightButton = document.querySelector("#RightButton");
 
 rightButton.addEventListener("click", () => {
     cardContainer.scrollBy({
-        left: 450,
+        left: 371,
         behavior: "smooth"
     });
 });
 
 leftButton.addEventListener("click", () => {
     cardContainer.scrollBy({
-        left: -450,
+        left: -371,
         behavior: "smooth"
     });
 });

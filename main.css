@@ -4,7 +4,7 @@
     --background: #0D141A;
     --part: #172C3A;
     --card: #294252;
-    --button: #16835E;
+    --button: #009B63;
     --text: #FFFFFF;
 }
 
@@ -81,6 +81,7 @@ body {
     padding: 0 4px 12px;
     background: var(--part);
     margin-left: -10px;
+    margin-bottom: -10px;
 }
 
 .current-weather h2 {
@@ -181,7 +182,7 @@ body {
     background: var(--card);
     position: relative;
     width: 100%;
-    max-width: 695px;
+    max-width: 602px;
     height: 360px;
     color: white;
     border: none;
@@ -195,7 +196,8 @@ body {
     border: none;
     border-radius: 12px;
     padding: 0 4px 12px;
-    margin-left: 10px;
+    margin-bottom: -10px;
+    margin-right: -20px;
 }
 
 .weather-chart h2 {
@@ -230,10 +232,12 @@ body {
     border-radius: 12px;
     padding: 10px;
     margin-top: 10px;
-    width: 1480px;
+    width: 1265px;
     margin-left: -10px;
     grid-column: span 2;
     height: 250px;
+    margin-bottom: -20px;
+    margin-right: -20px;
 }
 
 .rain-alert,
@@ -243,7 +247,7 @@ body {
 .coldest-alert,
 .perfect-alert {
     width: 100%;
-    max-width: 433px;
+    max-width: 356px;
     background: var(--card);
     border-radius: 8px;
     flex-shrink: 0;
@@ -256,6 +260,22 @@ body {
     box-sizing: border-box;
 }
 
+.rain-alert h3,
+.wind-alert h3,
+.perfect-alert h3 {
+    text-align: left;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.uv-alert h3,
+.warmest-alert h3,
+.coldest-alert h3 {
+    text-align: left;
+    margin: 0;
+    font-size: 1.32rem;
+    margin-top: 20px;
+}
 
 .card-swiper button {
     border-radius: 50%;
@@ -283,8 +303,40 @@ body {
     font-size: 1rem;
 }
 
-.alert-text h3 {
-    text-align: left;
-    margin: 0;
-    font-size: 1.5rem;
+
+/*Side bar:*/
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+}
+
+.side-bar {
+    border: none;
+    border-radius: 12px;
+    background: var(--part);
+    padding: 15px;
+    width: 175px;
+    margin-right: 10px;
+    margin-top: 20px;
+}
+
+.weather-bar:hover {
+    border-radius: 8px;
+    background: var(--button);
+    width: 100px;
+    height: 50px;
+}
+
+.earth-bar:hover {
+    border-radius: 8px;
+    background: var(--button);
+    width: 100px;
+    height: 50px;
+}
+
+.bio-bar:hover {
+    border-radius: 8px;
+    background: var(--button);
+    width: 100px;
+    height: 50px;
 }
