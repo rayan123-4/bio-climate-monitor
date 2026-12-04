@@ -27,3 +27,10 @@
 11. Snowy showers icon - https://www.flaticon.com/free-icon/snowy_1163658?term=snow+sunny&page=1&position=2&origin=search&related_id=1163658
 12. Thunderstorm icon - https://www.flaticon.com/free-icon/thunderstorm_3236860?term=thunderstorm&page=1&position=11&origin=search&related_id=3236860
 13. Hailing icon - https://www.flaticon.com/free-icon/hail_4165571?term=hail&related_id=4165571
+14. Umbrella icon - https://www.flaticon.com/free-icon/umbrella_561829?term=umbrella&page=1&position=1&origin=search&related_id=561829
+15. High temp icon - https://www.flaticon.com/free-icon/thermometer_3258125?term=hot+temperature&page=2&position=92&origin=search&related_id=3258125
+16. Low temp icon - https://www.flaticon.com/free-icon/low-temperature_9108235?term=cold+temperature&page=1&position=17&origin=search&related_id=9108235
+17. Sunset icon - https://www.flaticon.com/free-icon/sunset_16989386
+18. Sunrise icon - https://www.flaticon.com/free-icon/sea_2924900
+19. Leaf icon - https://www.flaticon.com/free-icon/leaf_8369150?term=leaf&page=1&position=1&origin=search&related_id=8369150
+20. Earth icon - https://www.flaticon.com/free-icon/earth_497380?term=earth+leaf&page=1&position=10&origin=search&related_id=497380
