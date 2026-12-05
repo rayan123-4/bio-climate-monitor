@@ -289,14 +289,25 @@ const weatherTab = document.querySelector("#WeatherBar");
 const earthTab = document.querySelector("#EarthBar");
 const bioTab = document.querySelector("#BioBar");
 
+// The content for the tabs.
+const weatherContent = document.querySelector("#WeatherContent");
+const earthContent = document.querySelector("#EarthContent");
+const bioContent = document.querySelector("#BioContent");
+
 weatherTab.addEventListener("click", () => {
-    window.location.href = "index.html";
+    weatherContent.style.display = "block";
+    earthContent.style.display = "none";
+    bioContent.style.display = "none";
 });
 
 earthTab.addEventListener("click", () => {
-    window.location.href = "earth.html";
+    weatherContent.style.display = "none";
+    earthContent.style.display = "block";
+    bioContent.style.display = "none";
 });
 
 bioTab.addEventListener("click", () => {
-    window.location.href = "bio.html";
+    weatherContent.style.display = "none";
+    earthContent.style.display = "none";
+    bioContent.style.display = "block";
 });
