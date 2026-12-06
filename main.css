@@ -5,6 +5,7 @@
     --part: #172C3A;
     --card: #294252;
     --button: #009B63;
+    --biocard: #416578;
     --text: #FFFFFF;
 }
 
@@ -389,3 +390,82 @@ body {
     height: 38px;
     margin-top: -5px;
 }
+
+/*Biological Stress Folders Page:*/
+.thermal-folder {
+    border: none;
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.thermal-content {
+    padding: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.bio-content {
+    background: var(--part);
+    border: none;
+    border-radius: 12px;
+    height: auto;
+    margin-top: 20px;
+    width: 1285px;
+}
+
+.bio-content h2 {
+    margin-left: 15px;
+}
+
+.bio-page {
+    padding: 10px;
+}
+
+.thermal-folder summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+.thermal-folder summary::after {
+    content: "⌄";
+    font-size: 1.75rem;
+    margin-top: -30px;
+}
+
+.thermal-folder details[open] > summary::after {
+    content: "⌃";
+    font-size: 1.75rem;
+    margin-top: -20px;
+}
+
+.wind-chill {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    background: var(--biocard);
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    margin-right: 10px;
+}
+
+.heat-index {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    background: var(--biocard);
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    margin-right: 10px;
+}
+
+.ground-heat {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    background: var(--biocard);
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+}
+
