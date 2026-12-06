@@ -293,6 +293,7 @@ const bioTab = document.querySelector("#BioBar");
 const weatherContent = document.querySelector("#WeatherContent");
 const earthContent = document.querySelector("#EarthContent");
 const bioContent = document.querySelector("#BioContent");
+const contentChecker = document.querySelector(".humidity-icon");
 
 weatherTab.addEventListener("click", () => {
     weatherContent.style.display = "block";
@@ -311,3 +312,8 @@ bioTab.addEventListener("click", () => {
     earthContent.style.display = "none";
     bioContent.style.display = "block";
 });
+
+if (contentChecker.style.display === "block") {
+    bioContent.style.display = "none";
+    earthContent.style.display = "none";
+}
