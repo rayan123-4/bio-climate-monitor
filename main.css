@@ -426,18 +426,30 @@ body {
     display: flex;
     justify-content: space-between;
     padding: 10px;
+    font-weight: 550;
+    font-size: 1.25rem;
+}
+
+.span2 {
+    display: flex;
+    margin-top: -55px;
+    margin-left: 70px;
 }
 
 .thermal-folder summary::after {
-    content: "⌄";
+    content: "﹀";
+    margin-top: -10px;
+    padding: 10px;
+    font-weight: 1000;
     font-size: 1.75rem;
-    margin-top: -30px;
 }
 
 .thermal-folder details[open] > summary::after {
-    content: "⌃";
-    font-size: 1.75rem;
+    content: "︿";
     margin-top: -20px;
+    font-weight: 1000;
+    padding: 10px;
+    font-size: 1.75rem;
 }
 
 .wind-chill {
@@ -469,3 +481,8 @@ body {
     padding: 10px;
 }
 
+.thermal-content img,
+.thermal-icon {
+    width: 64px;
+    height: 64px;
+}
