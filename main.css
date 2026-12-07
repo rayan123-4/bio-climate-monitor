@@ -7,6 +7,7 @@
     --button: #009B63;
     --biocard: #416578;
     --text: #FFFFFF;
+    --link: #00FFEF;
 }
 
 body {
@@ -454,12 +455,14 @@ body {
 
 .wind-chill {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr ;
     background: var(--biocard);
     border: none;
     border-radius: 8px;
     padding: 10px;
-    margin-right: 10px;
+    margin-right: 20px;
+    width: 100%;
+    max-width: 395px;
 }
 
 .heat-index {
@@ -469,20 +472,44 @@ body {
     border: none;
     border-radius: 8px;
     padding: 10px;
-    margin-right: 10px;
+    margin-right: 20px;
+    width: 100%;
+    max-width: 395px;
 }
 
 .ground-heat {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr ;
     background: var(--biocard);
     border: none;
     border-radius: 8px;
     padding: 10px;
+    width: 100%;
+    max-width: 395px;
 }
 
 .thermal-content img,
 .thermal-icon {
     width: 64px;
     height: 64px;
+}
+
+.chill-more,
+.heat-more,
+.ground-more {
+    cursor: pointer;
+    color: var(--link);
+    margin-bottom: -10px;
+    margin-top: -10px;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.thermal-content h3 {
+    align-self: end;
+}
+
+.card-spacer {
+    justify-content: space-between;
+    display: flex;
 }
