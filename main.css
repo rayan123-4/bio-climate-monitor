@@ -462,7 +462,10 @@ body {
     padding: 10px;
     margin-right: 20px;
     width: 100%;
-    max-width: 395px;
+    max-width: 405px;
+    flex-shrink: 0;
+    gap: 10px;
+    box-sizing: border-box;
 }
 
 .heat-index {
@@ -474,7 +477,11 @@ body {
     padding: 10px;
     margin-right: 20px;
     width: 100%;
-    max-width: 395px;
+    max-width: 405px;
+    flex-shrink: 0;
+    gap: 10px;
+    margin-left: 5px;
+    box-sizing: border-box;
 }
 
 .ground-heat {
@@ -485,8 +492,13 @@ body {
     border-radius: 8px;
     padding: 10px;
     width: 100%;
-    max-width: 395px;
+    max-width: 405px;
+    flex-shrink: 0;
+    gap: 10px;
+    margin-left: 10px;
+    box-sizing: border-box;
 }
+
 
 .thermal-content img,
 .thermal-icon {
