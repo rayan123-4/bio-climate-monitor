@@ -70,6 +70,10 @@ body {
     transform: scale(1.1);
 }
 
+.top-bar input::placeholder {
+    padding-left: 15px;
+}
+
 /*CURRENT WEATHER PART:*/
 
 .current-weather-grid {
