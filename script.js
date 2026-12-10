@@ -104,6 +104,11 @@ async function checkWeather(latitude, longitude) {
         const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&hourly=uv_index&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&format=json`);
         const data = await response.json();
 
+        // API WEATHER DATA.
+        const temp = data.current.temperature_2m;
+        const windSpeed = data.current.wind_speed_10m;
+        const humidity = data.current.relative_humidity_2m;
+
         // Variables for the chart min/max temperatures, and the dates.
         const maxTemp = data.daily.temperature_2m_max;
         const minTemp = data.daily.temperature_2m_min;
@@ -115,14 +120,25 @@ async function checkWeather(latitude, longitude) {
         weatherIcon.src = iconPath;
 
         // The Weather data information.
-        tempResult.textContent = Math.round(data.current.temperature_2m) + "°c"; // temp
-        document.querySelector("#HumidResult").textContent = data.current.relative_humidity_2m + "%"; // humid
-        document.querySelector("#WindSpeedResult").textContent = data.current.wind_speed_10m + "km/h"; // windspeed
-        document.querySelector("#UvIndexResult").textContent = data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]; // uv index
-        document.querySelector("#SunsetResult").textContent = data.daily.sunset[0].split("T")[1];
-        document.querySelector("#SunriseResult").textContent = data.daily.sunrise[0].split("T")[1];
+        tempResult.textContent = Math.round(temp) + "°c"; // Temperature
+        document.querySelector("#HumidResult").textContent = humidity + "%"; // Humidity
+        document.querySelector("#WindSpeedResult").textContent = windSpeed + "km/h"; // Windspeed
+        document.querySelector("#UvIndexResult").textContent = data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]; // Uv Index
+        document.querySelector("#SunsetResult").textContent = data.daily.sunset[0].split("T")[1]; // Sunset
+        document.querySelector("#SunriseResult").textContent = data.daily.sunrise[0].split("T")[1]; // Sunrise
 
-                // If statements for changing the text to a color based on the temperature.
+
+        // Calculations for the Wind Chill Temperature
+        let windChill = temp;
+        if (temp <= 10 && windSpeed > 4.8) {
+            windChill = 13.12 + 0.6215 * temp - 11.37 * (windSpeed ** 0.16) + 0.3965 * temp * (windSpeed ** 0.16);
+        }
+
+        // Bio Stress data information.
+        document.querySelector("#WindChillResult").textContent = Math.round(windChill) + "°C"; // Wind Chill Temperature
+
+
+        // If statements for changing the text to a color based on the temperature.
         if (Math.round(data.current.temperature_2m) < 15) {
             tempResult.style.color = "#72BCE8";
         }
