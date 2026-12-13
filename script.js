@@ -128,6 +128,10 @@ async function checkWeather(latitude, longitude) {
         document.querySelector("#SunriseResult").textContent = data.daily.sunrise[0].split("T")[1]; // Sunrise
 
 
+        // Bio Stress data information.
+        document.querySelector("#HeatIndexResult").textContent = Math.round(data.current.apparent_temperature) + "°c"; // Apparent Temperature/Feels Like Temperature
+
+
         // Calculations for the Wind Chill Temperature
         let windChill = temp;
         if (temp <= 10 && windSpeed > 4.8) {
