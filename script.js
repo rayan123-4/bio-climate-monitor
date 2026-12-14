@@ -3,6 +3,7 @@
 // Api Url's.
 const cityApiUrl = "https://geocoding-api.open-meteo.com/v1/search";
 const weatherApiUrl = "https://api.open-meteo.com/v1/forecast";
+const surfaceApiUrl = "https://api.open-meteo.com/v1/ecmwf";
 
 // HTML displays.
 const searchBox = document.querySelector("#CityInput");
@@ -102,7 +103,9 @@ async function checkWeather(latitude, longitude) {
 
         // Api response data.
         const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,apparent_temperature&hourly=uv_index&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&format=json`);
+        const response1 = await fetch (`${surfaceApiUrl}?latitude=${latitude}&longitude=${longitude}&hourly=surface_temperature&timezone=auto&format=json`);
         const data = await response.json();
+        const data1 = await response1.json();
 
         // API WEATHER DATA.
         const temp = data.current.temperature_2m;
@@ -130,6 +133,7 @@ async function checkWeather(latitude, longitude) {
 
         // Bio Stress data information.
         document.querySelector("#HeatIndexResult").textContent = Math.round(data.current.apparent_temperature) + "°c"; // Apparent Temperature/Feels Like Temperature
+        document.querySelector("#GroundHeatResult").textContent = Math.round(data1.hourly.surface_temperature[data1.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]) + "°c"; // Ground Pavement Surface Temperature
 
 
         // Calculations for the Wind Chill Temperature
@@ -145,10 +149,10 @@ async function checkWeather(latitude, longitude) {
         // If statements for changing the text to a color based on the temperature.
         if (Math.round(data.current.temperature_2m) < 15) {
             tempResult.style.color = "#72BCE8";
-        }
-
-        if (Math.round(data.current.temperature_2m) > 25) {
+        } else if (Math.round(data.current.temperature_2m) > 25) {
             tempResult.style.color = "#F28B82";
+       } else {
+            tempResult.style.color = "white";
        }
 
         if (data.current.wind_speed_10m > 30) {
