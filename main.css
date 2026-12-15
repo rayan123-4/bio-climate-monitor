@@ -529,3 +529,41 @@ body {
     justify-content: space-between;
     display: flex;
 }
+
+/*Bio Stress Risk Styles:*/
+
+.risk-low {
+    background: #64748B;
+    color: var(--text);
+    border-radius: 12px;
+}
+
+.risk-low {
+    background: #16835E;
+    color: var(--text);
+    border-radius: 12px;
+}
+
+.risk-low {
+    background: #FACC15;
+    color: var(--text);
+    border-radius: 12px;
+}
+
+.risk-low {
+    background: #C2410C;
+    color: var(--text);
+    border-radius: 12px;
+}
+
+.risk-low {
+    background: #B91C1C;
+    color: var(--text);
+    border-radius: 12px;
+}
+
+.risk-low {
+    background: #1D4ED8;
+    color: var(--text);
+    border-radius: 12px;
+}
