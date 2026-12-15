@@ -154,33 +154,47 @@ async function checkWeather(latitude, longitude) {
         let roundedHeatIndex = Math.round(data.current.apparent_temperature);
         let roundedSurfaceTemp = Math.round(data1.hourly.surface_temperature[data1.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]);
 
+            chillRisk.classList.remove("risk-normal");
+            chillRisk.classList.remove("risk-low");
+            chillRisk.classList.remove("risk-moderate");
+            chillRisk.classList.remove("risk-high");
+            chillRisk.classList.remove("risk-very-high");
+
         // Finding the Wind Chill Risk Level.
         if (roundedWindChill > 0) { // None
-            chillRisk.style.display =
+            chillRisk.textContent = "None";
+            chillRisk.classList.add("risk-normal");
         } else if (roundedWindChill <= 0 && roundedWindChill >= -9) { // Low
-
+            chillRisk.textContent = "Low";
+            chillRisk.classList.add("risk-low");
         } else if (roundedWindChill <= -10 && roundedWindChill >= -27) { // Moderate
+            chillRisk.textContent = "Moderate";
+            chillRisk.classList.add("risk-moderate");
 
         } else if (roundedWindChill <= -28 && roundedWindChill >= -39) { // High
+            chillRisk.textContent = "High";
+            chillRisk.classList.add("risk-high");
 
         } else if (roundedWindChill <= -40) { // Very High (Threat)
+            chillRisk.textContent = "Very High (Threat)";
+            chillRisk.classList.add("risk-very-high");
 
         } else { // Placeholder
-
+            chillRisk.textContent = "--";
         }
 
         // Finding the Apparent Temperature Risk Level.
-        if (roundedHeatIndex < 0) { // Very Cold
+        if (roundedHeatIndex < 0) { // Very Cold // blue
 
-        } else if (roundedHeatIndex >= 0 && roundedHeatIndex <= 12) { // Cold
+        } else if (roundedHeatIndex >= 0 && roundedHeatIndex <= 12) { // Cold // light blue
 
-        } else if (roundedHeatIndex >= 13 && roundedHeatIndex <= 23) { // Normal
+        } else if (roundedHeatIndex >= 13 && roundedHeatIndex <= 23) { // Normal // grey
 
-        } else if (roundedHeatIndex >= 24 && roundedHeatIndex <= 29) { // Warm
+        } else if (roundedHeatIndex >= 24 && roundedHeatIndex <= 29) { // Warm // yellow
 
-        } else if (roundedHeatIndex >= 30 && roundedHeatIndex <= 39) { // Hot
+        } else if (roundedHeatIndex >= 30 && roundedHeatIndex <= 39) { // Hot // orange
 
-        } else if (roundedHeatIndex >= 40) { // Very Hot
+        } else if (roundedHeatIndex >= 40) { // Very Hot // red
 
         } else { // Placeholder
 
