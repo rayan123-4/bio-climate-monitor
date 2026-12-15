@@ -154,11 +154,29 @@ async function checkWeather(latitude, longitude) {
         let roundedHeatIndex = Math.round(data.current.apparent_temperature);
         let roundedSurfaceTemp = Math.round(data1.hourly.surface_temperature[data1.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]);
 
-            chillRisk.classList.remove("risk-normal");
-            chillRisk.classList.remove("risk-low");
-            chillRisk.classList.remove("risk-moderate");
-            chillRisk.classList.remove("risk-high");
-            chillRisk.classList.remove("risk-very-high");
+            // Chill Risk Styles.
+            chillRisk.classList.remove("risk-normal"); // Normale
+            chillRisk.classList.remove("risk-low"); // Low
+            chillRisk.classList.remove("risk-moderate"); // Moderate
+            chillRisk.classList.remove("risk-high"); // High
+            chillRisk.classList.remove("risk-very-high"); // Very High
+
+            // Apparent Temperature Risk Styles.
+            heatRisk.classList.remove("risk-normal"); // Normale
+            heatRisk.classList.remove("risk-low"); // Low
+            heatRisk.classList.remove("risk-moderate"); // Moderate
+            heatRisk.classList.remove("risk-high"); // High
+            heatRisk.classList.remove("risk-very-high"); // Very High
+            heatRisk.classList.remove("risk-very-cold"); // Very Cold (High)
+            heatRisk.classList.remove("risk-cold"); // Cold (Moderate)
+
+            // Ground Surface Temperature Risk Styles.
+            groundRisk.classList.remove("risk-normal"); // Normale
+            groundRisk.classList.remove("risk-low"); // Low
+            groundRisk.classList.remove("risk-moderate"); // Moderate
+            groundRisk.classList.remove("risk-high"); // High
+            groundRisk.classList.remove("risk-very-high"); // Very High
+            groundRisk.classList.remove("risk-very-cold"); // Very Cold (High)
 
         // Finding the Wind Chill Risk Level.
         if (roundedWindChill > 0) { // None
@@ -170,51 +188,60 @@ async function checkWeather(latitude, longitude) {
         } else if (roundedWindChill <= -10 && roundedWindChill >= -27) { // Moderate
             chillRisk.textContent = "Moderate";
             chillRisk.classList.add("risk-moderate");
-
         } else if (roundedWindChill <= -28 && roundedWindChill >= -39) { // High
             chillRisk.textContent = "High";
             chillRisk.classList.add("risk-high");
-
         } else if (roundedWindChill <= -40) { // Very High (Threat)
             chillRisk.textContent = "Very High (Threat)";
             chillRisk.classList.add("risk-very-high");
-
         } else { // Placeholder
             chillRisk.textContent = "--";
         }
 
         // Finding the Apparent Temperature Risk Level.
         if (roundedHeatIndex < 0) { // Very Cold // blue
-
+            heatRisk.textContent = "High (Very Cold)";
+            heatRisk.classList.add("risk-very-cold");
         } else if (roundedHeatIndex >= 0 && roundedHeatIndex <= 12) { // Cold // light blue
-
+            heatRisk.textContent = "Low (Cold)";
+            heatRisk.classList.add("risk-cold");
         } else if (roundedHeatIndex >= 13 && roundedHeatIndex <= 23) { // Normal // grey
-
+            heatRisk.textContent = "Normal";
+            heatRisk.classList.add("risk-normal");
         } else if (roundedHeatIndex >= 24 && roundedHeatIndex <= 29) { // Warm // yellow
-
+            heatRisk.textContent = "Moderate (Warm)";
+            heatRisk.classList.add("risk-moderate");
         } else if (roundedHeatIndex >= 30 && roundedHeatIndex <= 39) { // Hot // orange
-
+            heatRisk.textContent = "High (Hot)";
+            heatRisk.classList.add("risk-high");
         } else if (roundedHeatIndex >= 40) { // Very Hot // red
-
+            heatRisk.textContent = "Very High (Very Hot)";
+            heatRisk.classList.add("risk-very-high");
         } else { // Placeholder
-
+            heatRisk.textContent = "--";
         }
 
         // Finding the Ground Surface Temperature Risk Level.
         if (roundedSurfaceTemp < 29 && roundedSurfaceTemp >= 0 ) { // None
-
+            groundRisk.textContent = "None";
+            groundRisk.classList.add("risk-normal");
         } else if (roundedSurfaceTemp >= 30 && roundedSurfaceTemp <= 34) { // Low
-
+            groundRisk.textContent = "Low";
+            groundRisk.classList.add("risk-low");
         } else if (roundedSurfaceTemp >= 35 && roundedSurfaceTemp <= 39) { // Moderate
-
+            groundRisk.textContent = "Moderate";
+            groundRisk.classList.add("risk-moderate");
         } else if (roundedSurfaceTemp >= 40 && roundedSurfaceTemp <= 49) { // High
-
+            groundRisk.textContent = "High";
+            groundRisk.classList.add("risk-high");
         } else if (roundedSurfaceTemp >= 50) { // Very High (Threat)
-
+            groundRisk.textContent = "Very High (Threat)";
+            groundRisk.classList.add("risk-very-high");
         } else if (roundedSurfaceTemp < 0) { // High (Very Cold)
-
+            groundRisk.textContent = "High (Very Cold)";
+            groundRisk.classList.add("risk-very-cold");
         } else { // Placeholder
-
+            groundRisk.textContent = "--";
         }
 
 

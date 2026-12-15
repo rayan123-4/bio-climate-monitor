@@ -523,12 +523,14 @@ body {
 
 .thermal-content h3 {
     align-self: end;
+    width: 100%;
 }
 
 .card-spacer {
     justify-content: space-between;
     display: flex;
 }
+
 
 /*Bio Stress Risk Styles:*/
 
@@ -538,6 +540,7 @@ body {
     border-radius: 12px;
     font-size: 1rem;
     padding: 5px;
+    width: 100%;
 }
 
 .risk-low {
@@ -546,6 +549,7 @@ body {
     border-radius: 12px;
     font-size: 1rem;
     padding: 5px;
+    width: 100%;
 }
 
 .risk-moderate {
@@ -554,6 +558,7 @@ body {
     border-radius: 12px;
     font-size: 1rem;
     padding: 5px;
+    width: 100%;
 }
 
 .risk-high {
@@ -562,6 +567,7 @@ body {
     border-radius: 12px;
     font-size: 1rem;
     padding: 5px;
+    width: 100%;
 }
 
 .risk-very-high {
@@ -570,6 +576,7 @@ body {
     border-radius: 12px;
     font-size: 1rem;
     padding: 5px;
+    width: 100%;
 }
 
 .risk-very-cold {
@@ -578,6 +585,7 @@ body {
     border-radius: 12px;
     font-size: 1rem;
     padding: 5px;
+    width: 100%;
 }
 
 .risk-cold {
@@ -586,4 +594,5 @@ body {
     border-radius: 12px;
     font-size: 1rem;
     padding: 5px;
+    width: 100%;
 }
