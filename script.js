@@ -117,12 +117,12 @@ async function checkWeather(latitude, longitude) {
         const minTemp = data.daily.temperature_2m_min;
         const forecastTime = data.daily.time;
 
-        // Variables for the icon to change based on the weather conditions
+        // Variables for the icon to change based on the weather conditions.
         const weatherCode = data.current.weather_code
         const iconPath = weatherIcons[weatherCode]
         weatherIcon.src = iconPath;
 
-        // The Weather data information.
+        // The Weather main page data information.
         tempResult.textContent = Math.round(temp) + "°c"; // Temperature
         document.querySelector("#HumidResult").textContent = humidity + "%"; // Humidity
         document.querySelector("#WindSpeedResult").textContent = windSpeed + "km/h"; // Windspeed
@@ -131,19 +131,77 @@ async function checkWeather(latitude, longitude) {
         document.querySelector("#SunriseResult").textContent = data.daily.sunrise[0].split("T")[1]; // Sunrise
 
 
-        // Bio Stress data information.
+        // Bio Stress Thermal data information.
         document.querySelector("#HeatIndexResult").textContent = Math.round(data.current.apparent_temperature) + "°c"; // Apparent Temperature/Feels Like Temperature
         document.querySelector("#GroundHeatResult").textContent = Math.round(data1.hourly.surface_temperature[data1.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]) + "°c"; // Ground Pavement Surface Temperature
 
 
-        // Calculations for the Wind Chill Temperature
+        // Calculations for the Wind Chill Temperature.
         let windChill = temp;
         if (temp <= 10 && windSpeed > 4.8) {
             windChill = 13.12 + 0.6215 * temp - 11.37 * (windSpeed ** 0.16) + 0.3965 * temp * (windSpeed ** 0.16);
         }
 
-        // Bio Stress data information.
+        // Bio Stress Thermal data information.
         document.querySelector("#WindChillResult").textContent = Math.round(windChill) + "°C"; // Wind Chill Temperature
+
+        // If statements for the thermal block, risks.
+        const chillRisk = document.querySelector("#ChillRiskFactor"); // Wind Chill Risk Level
+        const heatRisk = document.querySelector("#HeatRiskFactor"); // Apparent Temp Risk Level
+        const groundRisk = document.querySelector("#GroundRiskFactor"); // Ground Temp Risk Level
+
+        let roundedWindChill = Math.round(windChill);
+        let roundedHeatIndex = Math.round(data.current.apparent_temperature);
+        let roundedSurfaceTemp = Math.round(data1.hourly.surface_temperature[data1.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]);
+
+        // Finding the Wind Chill Risk Level.
+        if (roundedWindChill > 0) { // None
+            chillRisk.style.display =
+        } else if (roundedWindChill <= 0 && roundedWindChill >= -9) { // Low
+
+        } else if (roundedWindChill <= -10 && roundedWindChill >= -27) { // Moderate
+
+        } else if (roundedWindChill <= -28 && roundedWindChill >= -39) { // High
+
+        } else if (roundedWindChill <= -40) { // Very High (Threat)
+
+        } else { // Placeholder
+
+        }
+
+        // Finding the Apparent Temperature Risk Level.
+        if (roundedHeatIndex < 0) { // Very Cold
+
+        } else if (roundedHeatIndex >= 0 && roundedHeatIndex <= 12) { // Cold
+
+        } else if (roundedHeatIndex >= 13 && roundedHeatIndex <= 23) { // Normal
+
+        } else if (roundedHeatIndex >= 24 && roundedHeatIndex <= 29) { // Warm
+
+        } else if (roundedHeatIndex >= 30 && roundedHeatIndex <= 39) { // Hot
+
+        } else if (roundedHeatIndex >= 40) { // Very Hot
+
+        } else { // Placeholder
+
+        }
+
+        // Finding the Ground Surface Temperature Risk Level.
+        if (roundedSurfaceTemp < 29 && roundedSurfaceTemp >= 0 ) { // None
+
+        } else if (roundedSurfaceTemp >= 30 && roundedSurfaceTemp <= 34) { // Low
+
+        } else if (roundedSurfaceTemp >= 35 && roundedSurfaceTemp <= 39) { // Moderate
+
+        } else if (roundedSurfaceTemp >= 40 && roundedSurfaceTemp <= 49) { // High
+
+        } else if (roundedSurfaceTemp >= 50) { // Very High (Threat)
+
+        } else if (roundedSurfaceTemp < 0) { // High (Very Cold)
+
+        } else { // Placeholder
+
+        }
 
 
         // If statements for changing the text to a color based on the temperature.
