@@ -556,7 +556,7 @@ body {
 .risk-normal {
     background: #64748B;
     color: var(--text);
-    border-radius: 15Zpx;
+    border-radius: 15px;
     font-size: 1rem;
     padding: 8px;
     width: 100%;
