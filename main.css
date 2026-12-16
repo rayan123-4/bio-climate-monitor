@@ -407,6 +407,7 @@ body {
     padding: 10px;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
 }
 
 .bio-content {
@@ -418,7 +419,7 @@ body {
     width: 1285px;
 }
 
-.bio-content h2 {
+.bio-content > h2 {
     margin-left: 15px;
 }
 
@@ -459,48 +460,54 @@ body {
 
 .wind-chill {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr ;
+    grid-template-columns: 64px 1fr ;
     background: var(--biocard);
     border: none;
     border-radius: 8px;
-    padding: 10px;
-    margin-right: 20px;
+    padding: 12px;
+    margin-right: 0;
     width: 100%;
     max-width: 405px;
     flex-shrink: 0;
     gap: 10px;
     box-sizing: border-box;
+    align-items: start;
+    position: relative;
 }
 
 .heat-index {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 64px 1fr;
     background: var(--biocard);
     border: none;
     border-radius: 8px;
-    padding: 10px;
-    margin-right: 20px;
+    padding: 12px;
+    margin-right: 0;
     width: 100%;
     max-width: 405px;
     flex-shrink: 0;
     gap: 10px;
-    margin-left: 5px;
+    margin-left: 0;
     box-sizing: border-box;
+    align-items: start;
+    position: relative;
 }
 
 .ground-heat {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr ;
+    grid-template-columns: 64px 1fr ;
     background: var(--biocard);
     border: none;
     border-radius: 8px;
-    padding: 10px;
+    padding: 12px;
     width: 100%;
     max-width: 405px;
     flex-shrink: 0;
     gap: 10px;
-    margin-left: 10px;
+    margin-left: 0;
     box-sizing: border-box;
+    align-items: start;
+    position: relative;
 }
 
 
@@ -515,20 +522,32 @@ body {
 .ground-more {
     cursor: pointer;
     color: var(--link);
-    margin-bottom: -10px;
-    margin-top: -10px;
+    margin-bottom: -5px;
+    margin-top: 10px;
     font-size: 1rem;
     font-weight: 500;
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
 }
 
 .thermal-content h3 {
-    align-self: end;
-    width: 100%;
+    align-self: center;
+    width: auto;
+    margin-top: -5px;
+    margin-left: 5px;
+}
+
+.thermal-content h2 {
+    font-size: 2rem;
+    margin-top: -5px;
+    margin-left: 5px;
 }
 
 .card-spacer {
-    justify-content: space-between;
+    justify-content: flex-start;
     display: flex;
+    gap: 12px;
 }
 
 
@@ -537,62 +556,62 @@ body {
 .risk-normal {
     background: #64748B;
     color: var(--text);
-    border-radius: 12px;
+    border-radius: 15Zpx;
     font-size: 1rem;
-    padding: 5px;
+    padding: 8px;
     width: 100%;
 }
 
 .risk-low {
     background: #16835E;
     color: var(--text);
-    border-radius: 12px;
+    border-radius: 15px;
     font-size: 1rem;
-    padding: 5px;
+    padding: 8px;
     width: 100%;
 }
 
 .risk-moderate {
     background: #FACC15;
     color: var(--text);
-    border-radius: 12px;
+    border-radius: 15px;
     font-size: 1rem;
-    padding: 5px;
+    padding: 8px;
     width: 100%;
 }
 
 .risk-high {
     background: #C2410C;
     color: var(--text);
-    border-radius: 12px;
+    border-radius: 15px;
     font-size: 1rem;
-    padding: 5px;
+    padding: 8px;
     width: 100%;
 }
 
 .risk-very-high {
     background: #B91C1C;
     color: var(--text);
-    border-radius: 12px;
+    border-radius: 15px;
     font-size: 1rem;
-    padding: 5px;
+    padding: 8px;
     width: 100%;
 }
 
 .risk-very-cold {
     background: #1D4ED8;
     color: var(--text);
-    border-radius: 12px;
+    border-radius: 15px;
     font-size: 1rem;
-    padding: 5px;
+    padding: 8px;
     width: 100%;
 }
 
 .risk-cold {
     background: #BAE6FD;
     color: #0C4A6E;
-    border-radius: 12px;
+    border-radius: 15px;
     font-size: 1rem;
-    padding: 5px;
+    padding: 8px;
     width: 100%;
 }

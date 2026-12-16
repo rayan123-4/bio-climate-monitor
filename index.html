@@ -1,197 +1,197 @@
-<!-- bio-climate-moniter HTML. -->
-<!DOCTYPE html>
+    <!-- bio-climate-moniter HTML. -->
+    <!DOCTYPE html>
 
-<html lang="en">
+    <html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <title>bio-climate-monitor</title>
-    <link rel="stylesheet" href="main.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
-    <script src="script.js" defer></script>
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <title>bio-climate-monitor</title>
+        <link rel="stylesheet" href="main.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+        <script src="script.js" defer></script>
+    </head>
 
-<body>
-<div id="TopBar" class="top-bar">
-    <h1>BIO-CLIMATE-MONITOR</h1>
-    <form id="CitySearch" class="city-search">
-        <input type="text" id="CityInput" placeholder="Search for a city..." spellcheck="false">
-        <button id="SearchButton" type="button"><b>Search</b></button>
-    </form>
-</div>
-<div id="DashboardLayout" class="dashboard-layout">
-<div id="SideBar" class="side-bar">
-    <div id="WeatherBar" class="weather-bar">
-    <img src="Images/partly-cloudy.png" alt="weather page icon" class="weather-page-icon">
-    <p id="WeatherTab">Weather</p>
+    <body>
+    <div id="TopBar" class="top-bar">
+        <h1>BIO-CLIMATE-MONITOR</h1>
+        <form id="CitySearch" class="city-search">
+            <input type="text" id="CityInput" placeholder="Search for a city..." spellcheck="false">
+            <button id="SearchButton" type="button"><b>Search</b></button>
+        </form>
     </div>
-    <div id="EarthBar" class="earth-bar">
-    <img src="Images/earth.png" alt="earth page icon" class="earth-page-icon">
-    <p id="EarthTab">Earth & Hazards</p>
+    <div id="DashboardLayout" class="dashboard-layout">
+    <div id="SideBar" class="side-bar">
+        <div id="WeatherBar" class="weather-bar">
+        <img src="Images/partly-cloudy.png" alt="weather page icon" class="weather-page-icon">
+        <p id="WeatherTab">Weather</p>
+        </div>
+        <div id="EarthBar" class="earth-bar">
+        <img src="Images/earth.png" alt="earth page icon" class="earth-page-icon">
+        <p id="EarthTab">Earth & Hazards</p>
+        </div>
+        <div id="BioBar" class="bio-bar">
+            <img src="Images/Leaf.svg" alt="bio page icon" class="bio-page-icon">
+        <p id="BioTab">Biological Stress</p>
+        </div>
     </div>
-    <div id="BioBar" class="bio-bar">
-        <img src="Images/Leaf.svg" alt="bio page icon" class="bio-page-icon">
-    <p id="BioTab">Biological Stress</p>
-    </div>
-</div>
 
-<div id="WeatherContent" class="weather-content">
-<div id="AllBoxes" class="all-boxes">
-<div id="CurrentWeather" class="current-weather">
-    <h2>CURRENT WEATHER</h2>
-    <div class="current-weather-grid">
-    <div id="Temp" class="temp">
-        <p>Temperature</p>
-        <h3 id="TempResult" class="temp-result">--</h3>
-        <img src="Images/partly-cloudy.png" alt="default image" class="weather-icon" id="WeatherIcon">
+    <div id="WeatherContent" class="weather-content">
+    <div id="AllBoxes" class="all-boxes">
+    <div id="CurrentWeather" class="current-weather">
+        <h2>CURRENT WEATHER</h2>
+        <div class="current-weather-grid">
+        <div id="Temp" class="temp">
+            <p>Temperature</p>
+            <h3 id="TempResult" class="temp-result">--</h3>
+            <img src="Images/partly-cloudy.png" alt="default image" class="weather-icon" id="WeatherIcon">
+        </div>
+        <div id="Humid" class="humid">
+            <p>Humidity</p>
+            <h3 id="HumidResult" class="humid-result">--</h3>
+            <img src="Images/humidity.png" alt="humidity icon" class="humidity-icon" style="display: block;">
+        </div>
+        <div id="WindSpeed" class="wind-speed">
+            <p>Wind Speed</p>
+            <h3 id="WindSpeedResult" class="wind-speed-result">--</h3>
+            <img src="Images/wind.png" alt="wind icon" class="wind-icon">
+        </div>
+        <div id="UVIndex" class="uv-index">
+            <p>UV Index</p>
+            <h3 id="UvIndexResult" class="uv-index-result">--</h3>
+            <img src="Images/uv.png" alt="uv icon" class="uv-icon">
+        </div>
+       </div>
+        <div class="sun-time-grid">
+        <div id="Sunrise" class="sunrise">
+            <p>Sunrise</p>
+            <h3 id="SunriseResult" class="sunrise-result">--</h3>
+            <img src="Images/sunrise.svg" alt="sunrise icon" class="sunrise-icon">
+        </div>
+        <div id="Sunset" class="sunset">
+            <p>Sunset</p>
+            <h3 id="SunsetResult" class="sunset-result">--</h3>
+            <img src="Images/sunset.svg" alt="sunset icon" class="sunset-icon">
+        </div>
+        </div>
     </div>
-    <div id="Humid" class="humid">
-        <p>Humidity</p>
-        <h3 id="HumidResult" class="humid-result">--</h3>
-        <img src="Images/humidity.png" alt="humidity icon" class="humidity-icon" style="display: block;">
-    </div>
-    <div id="WindSpeed" class="wind-speed">
-        <p>Wind Speed</p>
-        <h3 id="WindSpeedResult" class="wind-speed-result">--</h3>
-        <img src="Images/wind.png" alt="wind icon" class="wind-icon">
-    </div>
-    <div id="UVIndex" class="uv-index">
-        <p>UV Index</p>
-        <h3 id="UvIndexResult" class="uv-index-result">--</h3>
-        <img src="Images/uv.png" alt="uv icon" class="uv-icon">
-    </div>
-   </div>
-    <div class="sun-time-grid">
-    <div id="Sunrise" class="sunrise">
-        <p>Sunrise</p>
-        <h3 id="SunriseResult" class="sunrise-result">--</h3>
-        <img src="Images/sunrise.svg" alt="sunrise icon" class="sunrise-icon">
-    </div>
-    <div id="Sunset" class="sunset">
-        <p>Sunset</p>
-        <h3 id="SunsetResult" class="sunset-result">--</h3>
-        <img src="Images/sunset.svg" alt="sunset icon" class="sunset-icon">
-    </div>
-    </div>
-</div>
 
-<div id="WeatherChart" class="weather-chart">
-    <h2>7 DAY WEATHER FORECAST</h1>
-    <div class="chart-canvas">
-    <canvas id="myChart"></canvas>
-    <p id="ChartPlaceholder" class="chart-placeholder">Search for a city to view its 7-day temperature forecast!</p>
+    <div id="WeatherChart" class="weather-chart">
+        <h2>7 DAY WEATHER FORECAST</h1>
+        <div class="chart-canvas">
+        <canvas id="myChart"></canvas>
+        <p id="ChartPlaceholder" class="chart-placeholder">Search for a city to view its 7-day temperature forecast!</p>
+        </div>
     </div>
-</div>
 
-<div id="WeatherInsights" class="weather-insights">
-    <h2>WEATHER INSIGHTS</h2>
-    <p>Enter a city to see the current weather insights!</p>
-    <div id="CardSwiper" class="card-swiper">
-    <button id="LeftButton">❮</button>
-    <div id="WeatherAlert" class="weather-alert">
-        <div id="RainAlert" class="rain-alert">
-            <img src="Images/umbrella.png" alt="umbrella icon" class="umbrella-icon">
-            <div class="alert-text">
-            <h3>Grab an umbrella!</h3>
-            <p>Rain is expected today.</p>
-        </div>
-        </div>
-        <div id="WindAlert" class="wind-alert">
-            <img src="Images/wind.png" alt="wind icon" class="wind-insight">
-            <div class="alert-text">
-            <h3>It's a windy day!</h3>
-            <p>Wind speeds are high today.</p>
-        </div>
-        </div>
-        <div id="UvAlert" class="uv-alert">
-            <img src="Images/uv.png" alt="uv icon" class="uv-insight">
-            <div class="alert-text">
-            <h3>UV protection needed!</h3>
-            <p>Remember sunscreen, a hat and sun protection.</p>
-        </div>
-        </div>
-        <div id="WarmestAlert" class="warmest-alert">
-            <img src="Images/high-temperature.png" alt="warm temp icon" class="warm-insight">
-            <div class="alert-text">
-            <h3>Warmest day of the week!</h3>
-            <p>Today is the warmest day in this week's forecast.</p>
-        </div>
-        </div>
-        <div id="ColdestAlert" class="coldest-alert">
-             <img src="Images/low-temperature.png" alt="cold temp icon" class="cold-insight">
-             <div class="alert-text">
-            <h3>Coldest day of the week!</h3>
-            <p> Today is the coldest day in this week's forecast.</p>
-        </div>
-        </div>
-        <div id="PerfectAlert" class="perfect-alert">
-            <div class="alert-text">
-            <h3>It's a Perfect day!</h3>
-            <p>Today is most likely a good day!</p>
-        </div>
-        </div>
-        </div>
-        <button id="RightButton">❯</button>
-    </div>
-    </div>
-</div>
-</div>
-
-
-<div id="EarthContent" class="earth-content">
-
-</div>
-
-
-<div id="BioContent" class="bio-content">
-    <h2>BIOLOGICAL STRESS</h2>
-    <div id="BioPage" class="bio-page">
-    <div id="ThermalFolder" class="thermal-folder">
-        <details open>
-            <summary><span class="span1"><img src="Images/thermal.png" alt="thermal icon" class="thermal-icon"><span class="span2">Thermal Stress</span></span></summary>
-            <div id="ThermalContent" class="thermal-content">
-                <div id="WindChill" class="wind-chill">
-                    <img src="Images/wind.png" alt="wind chill" class="wind-chill-icon">
-                    <div class="wind-display">
-                    <p>Wind Chill</p>
-                    <div class="card-spacer">
-                    <h2 id="WindChillResult" style="margin-right: 25px;">--</h2>
-                    <h3 id="ChillRiskFactor">--</h3>
-                </div>
-                    <p id="ChillMore" class="chill-more" style="margin-left: -125px;">Learn more ➔</p>
-                </div>
-                </div>
-                <div id="HeatIndex" class="heat-index">
-                    <img src="Images/danger.png" alt="feels like heat" class="feel-heat-icon">
-                    <div class="heat-display">
-                    <p style="width: 200px;">Apparent Temperature</p>
-                    <div class="card-spacer">
-                    <h2 id="HeatIndexResult" style="margin-right: 25px;">--</h2>
-                    <h3 id="HeatRiskFactor" style="margin-right: 70px;">--</h3>
-                </div>
-                    <p id="HeatMore" class="heat-more" style="margin-left: -85px;">Learn more ➔</p>
-                </div>
-                </div>
-                <div id="GroundHeat" class="ground-heat">
-                    <img src="Images/surface-heat.png" alt="surface heat" class="surface-heat-icon">
-                    <div class="ground-display">
-                    <p style="width: 200px;">Ground Surface Heat</p>
-                    <div class="card-spacer">
-                    <h2 id="GroundHeatResult" style="margin-right: 25px;">--</h2>
-                    <h3 id="GroundRiskFactor" style="margin-right: 70px;">--</h3>
-                </div>
-                    <p id="GroundMore" class="ground-more" style="margin-left: -85px;">Learn more ➔</p>
-                </div>
-                </div>
+    <div id="WeatherInsights" class="weather-insights">
+        <h2>WEATHER INSIGHTS</h2>
+        <p>Enter a city to see the current weather insights!</p>
+        <div id="CardSwiper" class="card-swiper">
+        <button id="LeftButton">❮</button>
+        <div id="WeatherAlert" class="weather-alert">
+            <div id="RainAlert" class="rain-alert">
+                <img src="Images/umbrella.png" alt="umbrella icon" class="umbrella-icon">
+                <div class="alert-text">
+                <h3>Grab an umbrella!</h3>
+                <p>Rain is expected today.</p>
             </div>
-        </details>
+            </div>
+            <div id="WindAlert" class="wind-alert">
+                <img src="Images/wind.png" alt="wind icon" class="wind-insight">
+                <div class="alert-text">
+                <h3>It's a windy day!</h3>
+                <p>Wind speeds are high today.</p>
+            </div>
+            </div>
+            <div id="UvAlert" class="uv-alert">
+                <img src="Images/uv.png" alt="uv icon" class="uv-insight">
+                <div class="alert-text">
+                <h3>UV protection needed!</h3>
+                <p>Remember sunscreen, a hat and sun protection.</p>
+            </div>
+            </div>
+            <div id="WarmestAlert" class="warmest-alert">
+                <img src="Images/high-temperature.png" alt="warm temp icon" class="warm-insight">
+                <div class="alert-text">
+                <h3>Warmest day of the week!</h3>
+                <p>Today is the warmest day in this week's forecast.</p>
+            </div>
+            </div>
+            <div id="ColdestAlert" class="coldest-alert">
+                 <img src="Images/low-temperature.png" alt="cold temp icon" class="cold-insight">
+                 <div class="alert-text">
+                <h3>Coldest day of the week!</h3>
+                <p> Today is the coldest day in this week's forecast.</p>
+            </div>
+            </div>
+            <div id="PerfectAlert" class="perfect-alert">
+                <div class="alert-text">
+                <h3>It's a Perfect day!</h3>
+                <p>Today is most likely a good day!</p>
+            </div>
+            </div>
+            </div>
+            <button id="RightButton">❯</button>
+        </div>
+        </div>
     </div>
     </div>
-</div>
+
+
+    <div id="EarthContent" class="earth-content">
+
+    </div>
+
+
+    <div id="BioContent" class="bio-content">
+        <h2>BIOLOGICAL STRESS</h2>
+        <div id="BioPage" class="bio-page">
+        <div id="ThermalFolder" class="thermal-folder">
+            <details open>
+                <summary><span class="span1"><img src="Images/thermal.png" alt="thermal icon" class="thermal-icon"><span class="span2">Thermal Stress</span></span></summary>
+                <div id="ThermalContent" class="thermal-content">
+                    <div id="WindChill" class="wind-chill">
+                        <img src="Images/wind.png" alt="wind chill" class="wind-chill-icon">
+                        <div class="wind-display">
+                        <p>Wind Chill</p>
+                        <div class="card-spacer">
+                        <h2 id="WindChillResult">--</h2>
+                        <h3 id="ChillRiskFactor">--</h3>
+                    </div>
+                        <p id="ChillMore" class="chill-more">Learn more ➔</p>
+                    </div>
+                    </div>
+                    <div id="HeatIndex" class="heat-index">
+                        <img src="Images/danger.png" alt="feels like heat" class="feel-heat-icon">
+                        <div class="heat-display">
+                        <p style="width: 200px;">Apparent Temperature</p>
+                        <div class="card-spacer">
+                        <h2 id="HeatIndexResult">--</h2>
+                        <h3 id="HeatRiskFactor">--</h3>
+                    </div>
+                        <p id="HeatMore" class="heat-more">Learn more ➔</p>
+                    </div>
+                    </div>
+                    <div id="GroundHeat" class="ground-heat">
+                        <img src="Images/surface-heat.png" alt="surface heat" class="surface-heat-icon">
+                        <div class="ground-display">
+                        <p style="width: 200px;">Ground Surface Heat</p>
+                        <div class="card-spacer">
+                        <h2 id="GroundHeatResult">--</h2>
+                        <h3 id="GroundRiskFactor">--</h3>
+                    </div>
+                        <p id="GroundMore" class="ground-more">Learn more ➔</p>
+                    </div>
+                    </div>
+                </div>
+            </details>
+        </div>
+        </div>
+    </div>
 
 
 
-</div>
-</div>
-</body>
-</html>
+    </div>
+    </div>
+    </body>
+    </html>
