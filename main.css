@@ -397,13 +397,15 @@ body {
 }
 
 /*Biological Stress Folders Page:*/
-.thermal-folder {
+.thermal-folder,
+.plant-folder {
     border: none;
     border-radius: 12px;
     background: var(--card);
 }
 
-.thermal-content {
+.thermal-content,
+.plant-content {
     padding: 10px;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
@@ -427,7 +429,8 @@ body {
     padding: 10px;
 }
 
-.thermal-folder summary {
+.thermal-folder summary,
+.plant-folder summary {
     list-style: none;
     display: flex;
     justify-content: space-between;
@@ -436,7 +439,8 @@ body {
     font-size: 1.25rem;
 }
 
-.span2 {
+.span2,
+.span4 {
     display: flex;
     margin-top: -55px;
     margin-left: 70px;
@@ -458,7 +462,24 @@ body {
     font-size: 1.75rem;
 }
 
-.wind-chill {
+.plant-folder details[open] > summary::after {
+    content: "︿";
+    margin-top: -20px;
+    font-weight: 1000;
+    padding: 10px;
+    font-size: 1.75rem;
+}
+
+.plant-folder summary::after {
+    content: "﹀";
+    margin-top: -10px;
+    padding: 10px;
+    font-weight: 1000;
+    font-size: 1.75rem;
+}
+
+.wind-chill,
+.photo-zone {
     display: grid;
     grid-template-columns: 64px 1fr ;
     background: var(--biocard);
@@ -475,7 +496,8 @@ body {
     position: relative;
 }
 
-.heat-index {
+.heat-index,
+.VPD-index {
     display: grid;
     grid-template-columns: 64px 1fr;
     background: var(--biocard);
@@ -493,7 +515,8 @@ body {
     position: relative;
 }
 
-.ground-heat {
+.ground-heat,
+.frost-index {
     display: grid;
     grid-template-columns: 64px 1fr ;
     background: var(--biocard);
@@ -512,6 +535,8 @@ body {
 
 
 .thermal-content img,
+.plant-content img,
+.plant-icon,
 .thermal-icon {
     width: 64px;
     height: 64px;
@@ -519,7 +544,10 @@ body {
 
 .chill-more,
 .heat-more,
-.ground-more {
+.ground-more,
+.photo-zone-more,
+.VPD-more,
+.frost-more {
     cursor: pointer;
     color: var(--link);
     margin-bottom: -5px;
@@ -531,14 +559,16 @@ body {
     left: 10px;
 }
 
-.thermal-content h3 {
+.thermal-content h3,
+.plant-content h3 {
     align-self: center;
     width: auto;
     margin-top: -5px;
     margin-left: 5px;
 }
 
-.thermal-content h2 {
+.thermal-content h2,
+.plant-content h2 {
     font-size: 2rem;
     margin-top: -5px;
     margin-left: 5px;
