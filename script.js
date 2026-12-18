@@ -141,7 +141,7 @@ async function checkWeather(latitude, longitude) {
         const soilSurfaceTemp = data.hourly.soil_temperature_0cm[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")];
 
         // Bio Stress HTML Display, Plant Biology Data Information.
-        document.querySelector("#FrostResult").textContent = Math.round(soilSurfaceTemp);
+        document.querySelector("#FrostResult").textContent = Math.round(soilSurfaceTemp) + "°c";
 
         // Calculations for the Frost Risk to determine how likely it is for frost to occure.
 
