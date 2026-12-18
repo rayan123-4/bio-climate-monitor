@@ -102,7 +102,7 @@ async function checkWeather(latitude, longitude) {
      try {
 
         // Api response data.
-        const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,apparent_temperature&hourly=uv_index&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&format=json`);
+        const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,apparent_temperature&hourly=uv_index,vapour_pressure_deficit,soil_moisture_9_to_27cm&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&format=json`);
         const response1 = await fetch (`${surfaceApiUrl}?latitude=${latitude}&longitude=${longitude}&hourly=surface_temperature&timezone=auto&format=json`);
         const data = await response.json();
         const data1 = await response1.json();
@@ -129,6 +129,10 @@ async function checkWeather(latitude, longitude) {
         document.querySelector("#UvIndexResult").textContent = data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]; // Uv Index
         document.querySelector("#SunsetResult").textContent = data.daily.sunset[0].split("T")[1]; // Sunset
         document.querySelector("#SunriseResult").textContent = data.daily.sunrise[0].split("T")[1]; // Sunrise
+
+        // Bio Stress Plant Biology Data Information.
+        document.querySelector("#SoilResult").textContent = data.hourly.soil_moisture_9_to_27cm[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]; // Soil Moisture
+        document.querySelector("#VPDIndexResult").textContent = data.hourly.vapour_pressure_deficit[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")] + "kPa"; // VPD
 
 
         // Bio Stress Thermal data information.
