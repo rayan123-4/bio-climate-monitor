@@ -102,7 +102,7 @@ async function checkWeather(latitude, longitude) {
      try {
 
         // Api response data.
-        const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,apparent_temperature&hourly=uv_index,vapour_pressure_deficit,soil_moisture_9_to_27cm&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&format=json`);
+        const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,apparent_temperature&hourly=uv_index,vapour_pressure_deficit,soil_moisture_9_to_27cm,temperature_2m,dew_point_2m,soil_temperature_0cm&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&format=json`);
         const response1 = await fetch (`${surfaceApiUrl}?latitude=${latitude}&longitude=${longitude}&hourly=surface_temperature&timezone=auto&format=json`);
         const data = await response.json();
         const data1 = await response1.json();
@@ -133,6 +133,20 @@ async function checkWeather(latitude, longitude) {
         // Bio Stress Plant Biology Data Information.
         document.querySelector("#SoilResult").textContent = data.hourly.soil_moisture_9_to_27cm[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]; // Soil Moisture
         document.querySelector("#VPDIndexResult").textContent = data.hourly.vapour_pressure_deficit[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")] + "kPa"; // VPD
+
+        // Dew Point is the temperature that condensations starts to form on outside surfaces, such as grass, and crops.
+        // And based on the temperature is when that water droplets, freeze into frost.
+        const hourlyTemp = data.hourly.temperature_2m[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")];
+        const hourlyDewPoint = data.hourly.dew_point_2m[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")];
+        const soilSurfaceTemp = data.hourly.soil_temperature_0cm[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")];
+
+        // Bio Stress HTML Display, Plant Biology Data Information.
+        document.querySelector("#FrostResult").textContent = Math.round(soilSurfaceTemp);
+
+        // Calculations for the Frost Risk to determine how likely it is for frost to occure.
+
+
+
 
 
         // Bio Stress Thermal data information.
