@@ -479,7 +479,7 @@ body {
 }
 
 .wind-chill,
-.photo-zone {
+.soil-index {
     display: grid;
     grid-template-columns: 64px 1fr ;
     background: var(--biocard);
@@ -545,7 +545,7 @@ body {
 .chill-more,
 .heat-more,
 .ground-more,
-.photo-zone-more,
+.soil-more,
 .VPD-more,
 .frost-more {
     cursor: pointer;
