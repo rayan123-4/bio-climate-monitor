@@ -6,7 +6,7 @@ This is a Weather/Climate website that I have made using **HTML**, **CSS**, and 
 - This project is made for **https://crossroads.hackclub.com/**.
 - It's a nonprofit program by **https://hackclub.com/**.
 
-IMG:
+<img width="1365" height="767" alt="Screenshot 2026-12-19 15 52 03" src="https://github.com/user-attachments/assets/6426273c-8d27-41aa-beab-17d3d5c037eb" />
 
 
 # What can you explore in bio-climate-monitor?
