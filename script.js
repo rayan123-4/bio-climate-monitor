@@ -101,7 +101,7 @@ async function checkWeather(latitude, longitude) {
 
      try {
 
-        // Api response data.
+        // Api response data stuff.
         const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,apparent_temperature&hourly=uv_index,vapour_pressure_deficit,soil_moisture_9_to_27cm,temperature_2m,dew_point_2m,soil_temperature_0cm&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&format=json`);
         const response1 = await fetch (`${surfaceApiUrl}?latitude=${latitude}&longitude=${longitude}&hourly=surface_temperature&timezone=auto&format=json`);
         const data = await response.json();
@@ -122,7 +122,7 @@ async function checkWeather(latitude, longitude) {
         const iconPath = weatherIcons[weatherCode]
         weatherIcon.src = iconPath;
 
-        // The Weather main page data information.
+        // The Weather main page data stuff.
         tempResult.textContent = Math.round(temp) + "°c"; // Temperature
         document.querySelector("#HumidResult").textContent = humidity + "%"; // Humidity
         document.querySelector("#WindSpeedResult").textContent = windSpeed + "km/h"; // Windspeed
@@ -130,7 +130,7 @@ async function checkWeather(latitude, longitude) {
         document.querySelector("#SunsetResult").textContent = data.daily.sunset[0].split("T")[1]; // Sunset
         document.querySelector("#SunriseResult").textContent = data.daily.sunrise[0].split("T")[1]; // Sunrise
 
-        // Bio Stress Plant Biology Data Information.
+        // Bio Stress Plant Biology data Stuff
         document.querySelector("#SoilResult").textContent = data.hourly.soil_moisture_9_to_27cm[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]; // Soil Moisture
         document.querySelector("#VPDIndexResult").textContent = data.hourly.vapour_pressure_deficit[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")] + "kPa"; // VPD
 
@@ -140,16 +140,27 @@ async function checkWeather(latitude, longitude) {
         const hourlyDewPoint = data.hourly.dew_point_2m[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")];
         const soilSurfaceTemp = data.hourly.soil_temperature_0cm[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")];
 
-        // Bio Stress HTML Display, Plant Biology Data Information.
+        // Bio Stress HTML Display, Plant Biology Data Stuff.
         document.querySelector("#FrostResult").textContent = Math.round(soilSurfaceTemp) + "°c";
+
 
         // Calculations for the Frost Risk to determine how likely it is for frost to occure.
 
+        const sunrises = data.daily.sunrise;
+        const sunsets = data.daily.sunset;
+        const soilTemp = data.hourly.soil_temperature_0cm;
+
+        // Filtering out the times to only have the ones when its night time.
+        data.hourly.time.filter(time => time >= sunsets[0] && time < sunrises[1]);
+
+        // Filtering out the soil temperature to only have the ones when its night time.
+        data.hourly.soil_temperature_0cm.filter((soilTemp, index) => )
 
 
 
 
-        // Bio Stress Thermal data information.
+
+        // Bio Stress Thermal Data Stuff.
         document.querySelector("#HeatIndexResult").textContent = Math.round(data.current.apparent_temperature) + "°c"; // Apparent Temperature/Feels Like Temperature
         document.querySelector("#GroundHeatResult").textContent = Math.round(data1.hourly.surface_temperature[data1.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]) + "°c"; // Ground Pavement Surface Temperature
 
@@ -160,7 +171,7 @@ async function checkWeather(latitude, longitude) {
             windChill = 13.12 + 0.6215 * temp - 11.37 * (windSpeed ** 0.16) + 0.3965 * temp * (windSpeed ** 0.16);
         }
 
-        // Bio Stress Thermal data information.
+        // Bio Stress Thermal Data Stuff.
         document.querySelector("#WindChillResult").textContent = Math.round(windChill) + "°C"; // Wind Chill Temperature
 
         // If statements for the thermal block, risks.
@@ -457,4 +468,6 @@ bioTab.addEventListener("click", () => {
 if (contentChecker.style.display === "block") {
     bioContent.style.display = "none";
     earthContent.style.display = "none";
+    weatherContent.style.display = "block";
 }
+

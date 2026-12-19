@@ -1,14 +1,52 @@
 # bio-climate-monitor
 
+This is a Weather/Climate website that I have made using **HTML**, **CSS**, and **Javascript**.
+- Take your time to read through and learn about my project.
+- The Website has many cool features and you can explore everything through your own web browser.
+- This project is made for **https://crossroads.hackclub.com/**.
+- It's a nonprofit program by **https://hackclub.com/**.
+
+IMG:
 
 
+# What can you explore in bio-climate-monitor?
+- A city search bar, where you can search any city in the world and get weather information based on your choice.
+- On the Weather page (main page) you will find:
+**Temperature** (Displays the current temperature),
+**Humidity** (Displays the current humidity percentage),
+**Wind Speeds** (Displays the current wind speeds),
+**UV Index** (Displays the current UV Index levels),
+**Sunrise Time** (Displays the current time for today's sunset),
+**Sunset Time** (Displays the current time for today's sunset),
+**7 Day Weather Forecast** (Displays the highest and lowest temperatures across the 7 days of the week),
+**Weather Insights** (Displays current weather insights, such as if it's raining, if it's a windy day, if UV protection is needed, if it's the warmest day of the week, if it's the coldest day, or if it's just a perfect day),
+- On the Biological Stress page (second page) you will find:
+**Thermal Stress Folder** (Containing the current Wind Chill, Apparent Temperature, and Ground Pavement heat),
+**Plant Biology Folder** (Containing the current Soil Moisture, Vapour Pressure Deficit, and the Overnight Frost Risk),
+**-- Folder** (Containing --),
+**-- Folder** (Containing --),
+**-- Folder** (Containing --),
+- Each folder also displays the risk of these, whether there's a high risk of frost, or if the Ground Pavement Heat could be dangerous for your pets paws.
+- They also have a Learn more button, that then explains the impacts and what the actuall topic is about.
 
 
+# How I made it:
+- It's a simple weather website that I have made through the **Sublime Text** code editor.
 
 
+## How to run the project?
+All you need to do is click the demo link and you will be on the website in your local web browser: **https://rayan123-4.github.io/bio-climate-monitor/**.
 
 
+## To clone the repository:
+```bash
+git clone https://github.com/rayan123-4/My-WebOS-Stardance
+```
 
+## AI note:
+- I used **AI** lightly to plan everything I would make in the project and how it would look like.
+- I also used it learn new JavaScript features and to explain in detail, so that then I can learn how to use them in my project.
+- I also used it for light debugging, such as giving hints on what the problem is, when I was stuck on a hard problem.
 
 
 ## Credits:
