@@ -248,28 +248,22 @@ async function checkWeather(latitude, longitude) {
             vpdRisk.textContent = "--";
         }
 
-        // // Finding the Ground Surface Temperature Risk Level.
-        // if (roundedSurfaceTemp < 29 && roundedSurfaceTemp >= 0 ) { // None
-        //     groundRisk.textContent = "None";
-        //     groundRisk.classList.add("risk-normal");
-        // } else if (roundedSurfaceTemp >= 30 && roundedSurfaceTemp <= 34) { // Low
-        //     groundRisk.textContent = "Low";
-        //     groundRisk.classList.add("risk-low");
-        // } else if (roundedSurfaceTemp >= 35 && roundedSurfaceTemp <= 39) { // Moderate
-        //     groundRisk.textContent = "Moderate";
-        //     groundRisk.classList.add("risk-moderate");
-        // } else if (roundedSurfaceTemp >= 40 && roundedSurfaceTemp <= 49) { // High
-        //     groundRisk.textContent = "High";
-        //     groundRisk.classList.add("risk-high");
-        // } else if (roundedSurfaceTemp >= 50) { // Very High (Threat)
-        //     groundRisk.textContent = "Very High (Threat)";
-        //     groundRisk.classList.add("risk-very-high");
-        // } else if (roundedSurfaceTemp < 0) { // High (Very Cold)
-        //     groundRisk.textContent = "High (Very Cold)";
-        //     groundRisk.classList.add("risk-very-cold");
-        // } else { // Placeholder
-        //     groundRisk.textContent = "--";
-        // }
+        // Finding the Ground Surface Temperature Risk Level.
+        if (lowestAirTemp > 0 && lowestSoilTemp > 0 ) { // Low
+            frostRisk.textContent = "Low Frost Risk";
+            frostRisk.classList.add("risk-low");
+        } else if (lowestAirTemp > 0 && lowestSoilTemp <= 0) { // Moderate
+            frostRisk.textContent = "Moderate Frost Risk";
+            frostRisk.classList.add("risk-moderate");
+        } else if (lowestAirTemp <= 0 && lowestSoilTemp > 0) { // High
+            frostRisk.textContent = "High Frost Risk";
+            frostRisk.classList.add("risk-high");
+        } else if (lowestAirTemp <= 0 && lowestSoilTemp <= 0) { // Very High
+            frostRisk.textContent = "Very High Frost Risk";
+            frostRisk.classList.add("risk-very-high");
+        } else { // Placeholder
+            frostRisk.textContent = "--";
+        }
 
 
         // Bio Stress Thermal Data Stuff.
