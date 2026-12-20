@@ -140,24 +140,136 @@ async function checkWeather(latitude, longitude) {
         const hourlyDewPoint = data.hourly.dew_point_2m[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")];
         const soilSurfaceTemp = data.hourly.soil_temperature_0cm[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")];
 
-        // Bio Stress HTML Display, Plant Biology Data Stuff.
-        document.querySelector("#FrostResult").textContent = Math.round(soilSurfaceTemp) + "°c";
-
 
         // Calculations for the Frost Risk to determine how likely it is for frost to occure.
 
         const sunrises = data.daily.sunrise;
         const sunsets = data.daily.sunset;
         const soilTemp = data.hourly.soil_temperature_0cm;
+        const airTemp = data.hourly.temperature_2m;
 
         // Filtering out the times to only have the ones when its night time.
-        data.hourly.time.filter(time => time >= sunsets[0] && time < sunrises[1]);
+        const overnightTimes = data.hourly.time.filter(time => time >= sunsets[0] && time < sunrises[1]);
 
         // Filtering out the soil temperature to only have the ones when its night time.
-        data.hourly.soil_temperature_0cm.filter((soilTemp, index) => )
+        const overnightSoilTemps = data.hourly.soil_temperature_0cm.filter((soilTemp, index) =>
+            data.hourly.time[index] >= sunsets[0] && data.hourly.time[index] < sunrises[1]);
 
+        // Finding the lowest Soil Temperature in the array.
+        let lowestSoilTemp = overnightSoilTemps[0];
 
+        for (let i = 1; i < overnightSoilTemps.length; i++) {
+            if (overnightSoilTemps[i] < lowestSoilTemp) {
+                lowestSoilTemp = overnightSoilTemps[i];
+            }
+        }
 
+        // Filtering out the air temperature to only have the ones when its night time.
+        const overnightAirTemps = data.hourly.temperature_2m.filter((airTemp, index) =>
+            data.hourly.time[index] >= sunsets[0] && data.hourly.time[index] < sunrises[1]);
+
+        // Finding the lowest Air Temperature in the array.
+        let lowestAirTemp = overnightAirTemps[0]
+
+        for (let i = 1; i < overnightAirTemps.length; i++) {
+            if (overnightAirTemps[i] < lowestAirTemp) {
+                lowestAirTemp = overnightAirTemps[i];
+            }
+        }
+
+        // Bio Stress HTML Display, Plant Biology Data Stuff.
+        document.querySelector("#FrostResult").textContent = Math.round(lowestAirTemp) + "°c";
+
+        // If statments for the plant biology folder risks.
+        const soilRisk = document.querySelector("#SoilRiskFactor"); // Soil Moisture Risk Level
+        const vpdRisk = document.querySelector("#VPDRiskFactor"); // VPD Risk Level
+        const frostRisk = document.querySelector("#FrostRiskFactor"); // Crops Frost Risk Level
+
+        const vpdIndex = data.hourly.vapour_pressure_deficit[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")];
+
+            // Chill Risk Styles.
+            soilRisk.classList.remove("risk-normal"); // Normale
+            soilRisk.classList.remove("risk-low"); // Low
+            soilRisk.classList.remove("risk-moderate"); // Moderate
+            soilRisk.classList.remove("risk-high"); // High
+            soilRisk.classList.remove("risk-very-high"); // Very High
+
+            // Apparent Temperature Risk Styles.
+            vpdRisk.classList.remove("risk-normal"); // Normale
+            vpdRisk.classList.remove("risk-low"); // Low
+            vpdRisk.classList.remove("risk-moderate"); // Moderate
+            vpdRisk.classList.remove("risk-high"); // High
+            vpdRisk.classList.remove("risk-very-high"); // Very High
+            vpdRisk.classList.remove("risk-very-cold"); // Very Cold (High)
+            vpdRisk.classList.remove("risk-cold"); // Cold (Moderate)
+
+            // Ground Surface Temperature Risk Styles.
+            frostRisk.classList.remove("risk-normal"); // Normale
+            frostRisk.classList.remove("risk-low"); // Low
+            frostRisk.classList.remove("risk-moderate"); // Moderate
+            frostRisk.classList.remove("risk-high"); // High
+            frostRisk.classList.remove("risk-very-high"); // Very High
+            frostRisk.classList.remove("risk-very-cold"); // Very Cold (High)
+
+        // // Finding the Soil Moisture Risk Level.
+        // if (roundedWindChill > 0) { // None
+        //     chillRisk.textContent = "None";
+        //     chillRisk.classList.add("risk-normal");
+        // } else if (roundedWindChill <= 0 && roundedWindChill >= -9) { // Low
+        //     chillRisk.textContent = "Low";
+        //     chillRisk.classList.add("risk-low");
+        // } else if (roundedWindChill <= -10 && roundedWindChill >= -27) { // Moderate
+        //     chillRisk.textContent = "Moderate";
+        //     chillRisk.classList.add("risk-moderate");
+        // } else if (roundedWindChill <= -28 && roundedWindChill >= -39) { // High
+        //     chillRisk.textContent = "High";
+        //     chillRisk.classList.add("risk-high");
+        // } else if (roundedWindChill <= -40) { // Very High (Threat)
+        //     chillRisk.textContent = "Very High (Threat)";
+        //     chillRisk.classList.add("risk-very-high");
+        // } else { // Placeholder
+        //     chillRisk.textContent = "--";
+        // }
+
+        // Finding the Vapour Pressure Deficit Risk Level.
+        if (vpdIndex < 0.3) { // Very Low
+            vpdRisk.textContent = "Moderate";
+            vpdRisk.classList.add("risk-moderate");
+        } else if (vpdIndex >= 0.3 && vpdIndex < 0.7) { // Low
+            vpdRisk.textContent = "Low";
+            vpdRisk.classList.add("risk-low");
+        } else if (vpdIndex >= 0.7 && vpdIndex <= 1.5) { // Normal
+            vpdRisk.textContent = "Normal";
+            vpdRisk.classList.add("risk-normal");
+        } else if (vpdIndex > 1.5) { // High
+            vpdRisk.textContent = "High";
+            vpdRisk.classList.add("risk-high");
+        } else { // Placeholder
+            vpdRisk.textContent = "--";
+        }
+
+        // // Finding the Ground Surface Temperature Risk Level.
+        // if (roundedSurfaceTemp < 29 && roundedSurfaceTemp >= 0 ) { // None
+        //     groundRisk.textContent = "None";
+        //     groundRisk.classList.add("risk-normal");
+        // } else if (roundedSurfaceTemp >= 30 && roundedSurfaceTemp <= 34) { // Low
+        //     groundRisk.textContent = "Low";
+        //     groundRisk.classList.add("risk-low");
+        // } else if (roundedSurfaceTemp >= 35 && roundedSurfaceTemp <= 39) { // Moderate
+        //     groundRisk.textContent = "Moderate";
+        //     groundRisk.classList.add("risk-moderate");
+        // } else if (roundedSurfaceTemp >= 40 && roundedSurfaceTemp <= 49) { // High
+        //     groundRisk.textContent = "High";
+        //     groundRisk.classList.add("risk-high");
+        // } else if (roundedSurfaceTemp >= 50) { // Very High (Threat)
+        //     groundRisk.textContent = "Very High (Threat)";
+        //     groundRisk.classList.add("risk-very-high");
+        // } else if (roundedSurfaceTemp < 0) { // High (Very Cold)
+        //     groundRisk.textContent = "High (Very Cold)";
+        //     groundRisk.classList.add("risk-very-cold");
+        // } else { // Placeholder
+        //     groundRisk.textContent = "--";
+        // }
 
 
         // Bio Stress Thermal Data Stuff.
@@ -304,6 +416,7 @@ async function checkWeather(latitude, longitude) {
             card3 = true;
         }
 
+        // Finding the highest temp in an array.
         let highestTemp = maxTemp[0];
 
         for (let i = 1; i < maxTemp.length; i++) {
@@ -319,6 +432,7 @@ async function checkWeather(latitude, longitude) {
             card4 = true;
         }
 
+        // Finding the lowest temp in an array.
         let lowestTemp = minTemp[0]
 
         for (let i = 1; i < minTemp.length; i++) {
