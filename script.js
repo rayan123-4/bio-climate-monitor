@@ -186,6 +186,7 @@ async function checkWeather(latitude, longitude) {
         const frostRisk = document.querySelector("#FrostRiskFactor"); // Crops Frost Risk Level
 
         const vpdIndex = data.hourly.vapour_pressure_deficit[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")];
+        const soilMoistureIndex = data.hourly.soil_moisture_9_to_27cm[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")];
 
             // Chill Risk Styles.
             soilRisk.classList.remove("risk-normal"); // Normale
@@ -211,25 +212,22 @@ async function checkWeather(latitude, longitude) {
             frostRisk.classList.remove("risk-very-high"); // Very High
             frostRisk.classList.remove("risk-very-cold"); // Very Cold (High)
 
-        // // Finding the Soil Moisture Risk Level.
-        // if (roundedWindChill > 0) { // None
-        //     chillRisk.textContent = "None";
-        //     chillRisk.classList.add("risk-normal");
-        // } else if (roundedWindChill <= 0 && roundedWindChill >= -9) { // Low
-        //     chillRisk.textContent = "Low";
-        //     chillRisk.classList.add("risk-low");
-        // } else if (roundedWindChill <= -10 && roundedWindChill >= -27) { // Moderate
-        //     chillRisk.textContent = "Moderate";
-        //     chillRisk.classList.add("risk-moderate");
-        // } else if (roundedWindChill <= -28 && roundedWindChill >= -39) { // High
-        //     chillRisk.textContent = "High";
-        //     chillRisk.classList.add("risk-high");
-        // } else if (roundedWindChill <= -40) { // Very High (Threat)
-        //     chillRisk.textContent = "Very High (Threat)";
-        //     chillRisk.classList.add("risk-very-high");
-        // } else { // Placeholder
-        //     chillRisk.textContent = "--";
-        // }
+        // Finding the Soil Moisture Risk Level.
+        if (soilMoistureIndex > 0.225) { // None
+            soilRisk.textContent = "Normal";
+            soilRisk.classList.add("risk-normal");
+        } else if (soilMoistureIndex <= 0.225 && soilMoistureIndex >= 0.195) { // Moderate
+            soilRisk.textContent = "Moderate";
+            soilRisk.classList.add("risk-moderate");
+        } else if (soilMoistureIndex <= 0.195 && soilMoistureIndex >= -0.12) { // High
+            soilRisk.textContent = "High";
+            soilRisk.classList.add("risk-high");
+        } else if (soilMoistureIndex <= 0.12) { // Very High (Threat)
+            soilRisk.textContent = "Very High";
+            soilRisk.classList.add("risk-very-high");
+        } else { // Placeholder
+            soilRisk.textContent = "--";
+        }
 
         // Finding the Vapour Pressure Deficit Risk Level.
         if (vpdIndex < 0.3) { // Very Low
