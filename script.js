@@ -194,6 +194,7 @@ async function checkWeather(latitude, longitude) {
             soilRisk.classList.remove("risk-moderate"); // Moderate
             soilRisk.classList.remove("risk-high"); // High
             soilRisk.classList.remove("risk-very-high"); // Very High
+            soilRisk.classList.remove("risk-very-cold"); // Very Cold (High)
 
             // Apparent Temperature Risk Styles.
             vpdRisk.classList.remove("risk-normal"); // Normale
@@ -213,13 +214,16 @@ async function checkWeather(latitude, longitude) {
             frostRisk.classList.remove("risk-very-cold"); // Very Cold (High)
 
         // Finding the Soil Moisture Risk Level.
-        if (soilMoistureIndex > 0.225) { // None
+        if (soilMoistureIndex >= 0.35) {
+            soilRisk.textContent = "High (Too Wet)";
+            soilRisk.classList.add("risk-very-cold");
+        } else if (soilMoistureIndex > 0.225 && soilMoistureIndex < 0.35 ) { // None
             soilRisk.textContent = "Normal";
             soilRisk.classList.add("risk-normal");
         } else if (soilMoistureIndex <= 0.225 && soilMoistureIndex >= 0.195) { // Moderate
             soilRisk.textContent = "Moderate";
             soilRisk.classList.add("risk-moderate");
-        } else if (soilMoistureIndex <= 0.195 && soilMoistureIndex >= -0.12) { // High
+        } else if (soilMoistureIndex <= 0.195 && soilMoistureIndex >= 0.12) { // High
             soilRisk.textContent = "High";
             soilRisk.classList.add("risk-high");
         } else if (soilMoistureIndex <= 0.12) { // Very High (Threat)
