@@ -188,7 +188,7 @@ async function checkWeather(latitude, longitude) {
         const vpdIndex = data.hourly.vapour_pressure_deficit[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")];
         const soilMoistureIndex = data.hourly.soil_moisture_9_to_27cm[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")];
 
-            // Chill Risk Styles.
+            // Soil Moisture Risk Styles.
             soilRisk.classList.remove("risk-normal"); // Normale
             soilRisk.classList.remove("risk-low"); // Low
             soilRisk.classList.remove("risk-moderate"); // Moderate
@@ -196,7 +196,7 @@ async function checkWeather(latitude, longitude) {
             soilRisk.classList.remove("risk-very-high"); // Very High
             soilRisk.classList.remove("risk-very-cold"); // Very Cold (High)
 
-            // Apparent Temperature Risk Styles.
+            // VPD Risk Styles.
             vpdRisk.classList.remove("risk-normal"); // Normale
             vpdRisk.classList.remove("risk-low"); // Low
             vpdRisk.classList.remove("risk-moderate"); // Moderate
@@ -205,7 +205,7 @@ async function checkWeather(latitude, longitude) {
             vpdRisk.classList.remove("risk-very-cold"); // Very Cold (High)
             vpdRisk.classList.remove("risk-cold"); // Cold (Moderate)
 
-            // Ground Surface Temperature Risk Styles.
+            // Frost Risk Risk Styles.
             frostRisk.classList.remove("risk-normal"); // Normale
             frostRisk.classList.remove("risk-low"); // Low
             frostRisk.classList.remove("risk-moderate"); // Moderate
