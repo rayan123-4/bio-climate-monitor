@@ -4,6 +4,7 @@
 const cityApiUrl = "https://geocoding-api.open-meteo.com/v1/search";
 const weatherApiUrl = "https://api.open-meteo.com/v1/forecast";
 const surfaceApiUrl = "https://api.open-meteo.com/v1/ecmwf";
+const aqiApiUrl = "https://air-quality-api.open-meteo.com/v1/air-quality";
 
 // HTML displays.
 const searchBox = document.querySelector("#CityInput");
@@ -104,8 +105,10 @@ async function checkWeather(latitude, longitude) {
         // Api response data stuff.
         const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,apparent_temperature&hourly=uv_index,vapour_pressure_deficit,soil_moisture_9_to_27cm,temperature_2m,dew_point_2m,soil_temperature_0cm&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&format=json`);
         const response1 = await fetch (`${surfaceApiUrl}?latitude=${latitude}&longitude=${longitude}&hourly=surface_temperature&timezone=auto&format=json`);
+        const response2 = await fetch (`${aqiApiUrl}?latitude=${latitude}&longitude=${longitude}&current=us_aqi&timezone=auto&format=json`);
         const data = await response.json();
         const data1 = await response1.json();
+        const data2 = await response2.json();
 
         // API WEATHER DATA.
         const temp = data.current.temperature_2m;
@@ -130,7 +133,10 @@ async function checkWeather(latitude, longitude) {
         document.querySelector("#SunsetResult").textContent = data.daily.sunset[0].split("T")[1]; // Sunset
         document.querySelector("#SunriseResult").textContent = data.daily.sunrise[0].split("T")[1]; // Sunrise
 
-        // Bio Stress Plant Biology data Stuff
+        // Bio Stress Air Quality & UV Data Information.
+        document.querySelector("#AQIResult").textContent = data2.current.us_aqi;
+
+        // Bio Stress Plant Biology Data Information.
         document.querySelector("#SoilResult").textContent = data.hourly.soil_moisture_9_to_27cm[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]; // Soil Moisture
         document.querySelector("#VPDIndexResult").textContent = data.hourly.vapour_pressure_deficit[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")] + "kPa"; // VPD
 
@@ -177,7 +183,7 @@ async function checkWeather(latitude, longitude) {
             }
         }
 
-        // Bio Stress HTML Display, Plant Biology Data Stuff.
+        // Bio Stress HTML Display, Plant Biology Data Information.
         document.querySelector("#FrostResult").textContent = Math.round(lowestAirTemp) + "°c";
 
         // If statments for the plant biology folder risks.
@@ -279,7 +285,7 @@ async function checkWeather(latitude, longitude) {
             windChill = 13.12 + 0.6215 * temp - 11.37 * (windSpeed ** 0.16) + 0.3965 * temp * (windSpeed ** 0.16);
         }
 
-        // Bio Stress Thermal Data Stuff.
+        // Bio Stress Thermal Data Information.
         document.querySelector("#WindChillResult").textContent = Math.round(windChill) + "°C"; // Wind Chill Temperature
 
         // If statements for the thermal block, risks.

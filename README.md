@@ -74,11 +74,12 @@ git clone https://github.com/rayan123-4/My-WebOS-Stardance
 20. Earth icon - https://www.flaticon.com/free-icon/earth_497380?term=earth+leaf&page=1&position=10&origin=search&related_id=497380
 
 **Other Resources:**
-1. Api url - https://api.open-meteo.com/v1/ecmwf
-2. Second Api url - https://api.open-meteo.com/v1/forecast
+1. Surface Temp Api url - https://api.open-meteo.com/v1/ecmwf
+2. Normal Weather forecast url - https://api.open-meteo.com/v1/forecast
 3. Frost Risk threshold refrence - https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/frost-and-ice
 4. VPD Risk threshold refrence - https://www.canr.msu.edu/floriculture/uploads/files/Water%20VPD.pdf
 5. Wind Chill threshold refrence - https://www.canada.ca/content/dam/eccc/migration/main/meteo-weather/80b0f2af-9697-4bee-ab17-d401ebba5b4b/windchill_factsheet_en.pdf#page=5
 6. Wind Chill formula refrence - https://climat.meteo.gc.ca/glossary_e.html
 7. Ground Pavement Temp pet risk refrence - https://www.four-paws.org.au/our-stories/publications-guides/hot-asphalt-a-danger-to-your-dogs-paws
 8. Soil Moisture risk refrence - https://www.pubs.ext.vt.edu/BSE/BSE-339/BSE-339.html
+9. AQI Api Url - https://air-quality-api.open-meteo.com/v1/air-quality
