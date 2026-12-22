@@ -218,16 +218,16 @@ async function checkWeather(latitude, longitude) {
             soilRisk.textContent = "High (Too Wet)";
             soilRisk.classList.add("risk-very-cold");
         } else if (soilMoistureIndex > 0.225 && soilMoistureIndex < 0.35 ) { // None
-            soilRisk.textContent = "Normal";
+            soilRisk.textContent = "Normal Soil Stress";
             soilRisk.classList.add("risk-normal");
         } else if (soilMoistureIndex <= 0.225 && soilMoistureIndex >= 0.195) { // Moderate
-            soilRisk.textContent = "Moderate";
+            soilRisk.textContent = "Moderate Soil Stress";
             soilRisk.classList.add("risk-moderate");
         } else if (soilMoistureIndex <= 0.195 && soilMoistureIndex >= 0.12) { // High
-            soilRisk.textContent = "High";
+            soilRisk.textContent = "High Soil Stress";
             soilRisk.classList.add("risk-high");
         } else if (soilMoistureIndex <= 0.12) { // Very High (Threat)
-            soilRisk.textContent = "Very High";
+            soilRisk.textContent = "Very High Soil Stress";
             soilRisk.classList.add("risk-very-high");
         } else { // Placeholder
             soilRisk.textContent = "--";
