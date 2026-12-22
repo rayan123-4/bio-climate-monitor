@@ -519,7 +519,7 @@ body {
 
 .heat-index,
 .VPD-index,
-.pollen-index {
+.visibility-index {
     display: grid;
     grid-template-columns: 64px 1fr;
     background: var(--biocard);
@@ -574,7 +574,7 @@ body {
 .VPD-more,
 .frost-more,
 .aqi-more,
-.pollen-more,
+.visibility-more,
 .uv-dna-more {
     cursor: pointer;
     color: var(--link);

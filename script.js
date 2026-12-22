@@ -103,7 +103,7 @@ async function checkWeather(latitude, longitude) {
      try {
 
         // Api response data stuff.
-        const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,apparent_temperature&hourly=uv_index,vapour_pressure_deficit,soil_moisture_9_to_27cm,temperature_2m,dew_point_2m,soil_temperature_0cm&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&format=json`);
+        const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,apparent_temperature,visibility&hourly=uv_index,vapour_pressure_deficit,soil_moisture_9_to_27cm,temperature_2m,dew_point_2m,soil_temperature_0cm&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&format=json`);
         const response1 = await fetch (`${surfaceApiUrl}?latitude=${latitude}&longitude=${longitude}&hourly=surface_temperature&timezone=auto&format=json`);
         const response2 = await fetch (`${aqiApiUrl}?latitude=${latitude}&longitude=${longitude}&current=us_aqi&timezone=auto&format=json`);
         const data = await response.json();
@@ -134,7 +134,9 @@ async function checkWeather(latitude, longitude) {
         document.querySelector("#SunriseResult").textContent = data.daily.sunrise[0].split("T")[1]; // Sunrise
 
         // Bio Stress Air Quality & UV Data Information.
-        document.querySelector("#AQIResult").textContent = data2.current.us_aqi;
+        document.querySelector("#AQIResult").textContent = data2.current.us_aqi; // AQI
+        document.querySelector("#VisibilityIndexResult").textContent = data.current.visibility + "m"; //  Visibility
+        document.querySelector("#UVDNAResult").textContent = data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]; // Uv Dna Damage Risk
 
         // Bio Stress Plant Biology Data Information.
         document.querySelector("#SoilResult").textContent = data.hourly.soil_moisture_9_to_27cm[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]; // Soil Moisture
