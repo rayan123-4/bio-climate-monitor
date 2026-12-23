@@ -138,6 +138,103 @@ async function checkWeather(latitude, longitude) {
         document.querySelector("#VisibilityIndexResult").textContent = data.current.visibility + "m"; //  Visibility
         document.querySelector("#UVDNAResult").textContent = data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]; // Uv Dna Damage Risk
 
+        // If statements for the risk thresholds eg: low/high.
+        const aqiIndex = data2.current.us_aqi;
+        const visibilityIndex = data.current.visibility;
+        const uvDnaIndex = data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")];
+
+        const aqiRisk = document.querySelector("#AQIRiskFactor"); // AQI Risk Level
+        const visibilityRisk = document.querySelector("#VisibilityRiskFactor"); // Visibility Risk Level
+        const uvDnaRisk = document.querySelector("#UVDNARiskFactor"); // UV Exposure Risk Level
+
+            // AQI Risk Styles.
+            aqiRisk.classList.remove("risk-normal"); // Normale
+            aqiRisk.classList.remove("risk-low"); // Low
+            aqiRisk.classList.remove("risk-moderate"); // Moderate
+            aqiRisk.classList.remove("risk-high"); // High
+            aqiRisk.classList.remove("risk-very-high"); // Very High
+            aqiRisk.classList.remove("risk-very-cold"); // Very Cold (High)
+
+            // Visibility Risk Styles.
+            visibilityRisk.classList.remove("risk-normal"); // Normale
+            visibilityRisk.classList.remove("risk-low"); // Low
+            visibilityRisk.classList.remove("risk-moderate"); // Moderate
+            visibilityRisk.classList.remove("risk-high"); // High
+            visibilityRisk.classList.remove("risk-very-high"); // Very High
+            visibilityRisk.classList.remove("risk-very-cold"); // Very Cold (High)
+            visibilityRisk.classList.remove("risk-cold"); // Cold (Moderate)
+
+            // UV Exposure Risk Styles.
+            uvDnaRisk.classList.remove("risk-normal"); // Normale
+            uvDnaRisk.classList.remove("risk-low"); // Low
+            uvDnaRisk.classList.remove("risk-moderate"); // Moderate
+            uvDnaRisk.classList.remove("risk-high"); // High
+            uvDnaRisk.classList.remove("risk-very-high"); // Very High
+            uvDnaRisk.classList.remove("risk-very-cold"); // Very Cold (High)
+
+        // Finding the AQI Risk Level.
+        if (aqiIndex >= 0 && aqiIndex <= 50) { // None
+            aqiRisk.textContent = "None";
+            aqiRisk.classList.add("risk-normal");
+        } else if (aqiIndex >= 51 && aqiIndex <= 100 ) { // Moderate
+            aqiRisk.textContent = "Moderate";
+            aqiRisk.classList.add("risk-moderate");
+        } else if (aqiIndex >= 101 && aqiIndex <= 150) { // High
+            aqiRisk.textContent = "Unhealthy for Sensitive Groups";
+            aqiRisk.classList.add("risk-high");
+        } else if (aqiIndex >= 151 && aqiIndex <= 200) { // Very high
+            aqiRisk.textContent = "Unhealthy";
+            aqiRisk.classList.add("risk-very-high");
+        } else if (aqiIndex >= 201 && aqiIndex <= 300) { // Very high
+            aqiRisk.textContent = "Very Unhealthy";
+            aqiRisk.classList.add("risk-very-high");
+        } else if (aqiIndex > 300) { // Very high
+            aqiRisk.textContent = "Hazardous!";
+            aqiRisk.classList.add("risk-very-high");
+        } else { // Placeholder
+            aqiRisk.textContent = "--";
+        }
+
+        // Finding the Visibility Risk Level.
+        if (visibilityIndex <= 1000) {
+            visibilityRisk.textContent = "Very Poor"; //  Very Poor // very high
+            visibilityRisk.classList.add("risk-very-high");
+        } else if (visibilityIndex > 1000 && visibilityIndex <= 4000 ) { // Poor // high
+            visibilityRisk.textContent = "Poor";
+            visibilityRisk.classList.add("risk-high");
+        } else if (visibilityIndex > 4000 && visibilityIndex <= 10000) { // Moderate
+            visibilityRisk.textContent = "Moderate";
+            visibilityRisk.classList.add("risk-moderate");
+        } else if (visibilityIndex > 10000 && visibilityIndex <= 20000) { // Good // low
+            visibilityRisk.textContent = "Good";
+            visibilityRisk.classList.add("risk-low");
+        } else if (visibilityIndex > 20000) { // Very good // none
+            visibilityRisk.textContent = "Very Good";
+            visibilityRisk.classList.add("risk-normal");
+        } else { // Placeholder
+            visibilityRisk.textContent = "--";
+        }
+
+        // Finding the UV Exposure Risk Level.
+        if (uvDnaIndex >= 0 && uvDnaIndex <= 2) { // low
+            uvDnaRisk.textContent = "Low";
+            uvDnaRisk.classList.add("risk-low");
+        } else if (uvDnaIndex > 2 && uvDnaIndex <= 5 ) { // Moderate
+            uvDnaRisk.textContent = "Moderate";
+            uvDnaRisk.classList.add("risk-moderate");
+        } else if (uvDnaIndex > 5 && uvDnaIndex <= 7) { // High
+            uvDnaRisk.textContent = "High";
+            uvDnaRisk.classList.add("risk-high");
+        } else if (uvDnaIndex > 7 && uvDnaIndex <= 10) { // Very High
+            uvDnaRisk.textContent = "Very High";
+            uvDnaRisk.classList.add("risk-very-high");
+        } else if (uvDnaIndex > 10) { // Very High (Threat)
+            uvDnaRisk.textContent = "Extreme!";
+            uvDnaRisk.classList.add("risk-very-high");
+        } else { // Placeholder
+            uvDnaRisk.textContent = "--";
+        }
+
         // Bio Stress Plant Biology Data Information.
         document.querySelector("#SoilResult").textContent = data.hourly.soil_moisture_9_to_27cm[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]; // Soil Moisture
         document.querySelector("#VPDIndexResult").textContent = data.hourly.vapour_pressure_deficit[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")] + "kPa"; // VPD
