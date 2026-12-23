@@ -34,7 +34,6 @@ body {
 
 .top-bar h1 {
     margin-left: 10px;
-    padding-top: 20px;
     margin-bottom: 15px;
 }
 
@@ -72,6 +71,20 @@ body {
 
 .top-bar input::placeholder {
     padding-left: 15px;
+}
+
+.top-bar-text {
+    display: flex;
+    justify-content: space-between;
+}
+
+.top-bar-time {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-right: 20px;
 }
 
 /*CURRENT WEATHER PART:*/
