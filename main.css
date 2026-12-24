@@ -412,7 +412,8 @@ body {
 /*Biological Stress Folders Page:*/
 .thermal-folder,
 .plant-folder,
-.air-folder {
+.air-folder,
+.human-folder {
     border: none;
     border-radius: 12px;
     background: var(--card);
@@ -420,7 +421,8 @@ body {
 
 .thermal-content,
 .plant-content,
-.air-content {
+.air-content,
+.human-content {
     padding: 10px;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
@@ -446,7 +448,8 @@ body {
 
 .thermal-folder summary,
 .plant-folder summary,
-.air-folder summary {
+.air-folder summary,
+.human-folder summary {
     list-style: none;
     display: flex;
     justify-content: space-between;
@@ -457,7 +460,8 @@ body {
 
 .span2,
 .span4,
-.span6 {
+.span6,
+.span8 {
     display: flex;
     margin-top: -55px;
     margin-left: 70px;
@@ -511,9 +515,26 @@ body {
     font-size: 1.75rem;
 }
 
+.human-folder details[open] > summary::after {
+    content: "︿";
+    margin-top: -20px;
+    font-weight: 1000;
+    padding: 10px;
+    font-size: 1.75rem;
+}
+
+.human-folder summary::after {
+    content: "﹀";
+    margin-top: -10px;
+    padding: 10px;
+    font-weight: 1000;
+    font-size: 1.75rem;
+}
+
 .wind-chill,
 .soil-index,
-.AQI-index {
+.AQI-index,
+.barometric-index {
     display: grid;
     grid-template-columns: 64px 1fr ;
     background: var(--biocard);
@@ -532,7 +553,8 @@ body {
 
 .heat-index,
 .VPD-index,
-.visibility-index {
+.visibility-index,
+.joint-index {
     display: grid;
     grid-template-columns: 64px 1fr;
     background: var(--biocard);
@@ -552,7 +574,8 @@ body {
 
 .ground-heat,
 .frost-index,
-.uv-dna-index {
+.uv-dna-index,
+.respiratory-index {
     display: grid;
     grid-template-columns: 64px 1fr ;
     background: var(--biocard);
@@ -573,9 +596,11 @@ body {
 .thermal-content img,
 .plant-content img,
 .air-content img,
+.human-content img,
 .plant-icon,
 .thermal-icon,
-.sun-air-icon {
+.sun-air-icon,
+.human-icon {
     width: 64px;
     height: 64px;
 }
@@ -588,7 +613,10 @@ body {
 .frost-more,
 .aqi-more,
 .visibility-more,
-.uv-dna-more {
+.uv-dna-more,
+.barometric-more,
+.join-more,
+.respiratory-more {
     cursor: pointer;
     color: var(--link);
     margin-bottom: -5px;
@@ -602,7 +630,8 @@ body {
 
 .thermal-content h3,
 .plant-content h3,
-.air-content h3 {
+.air-content h3,
+.human-content h3 {
     align-self: center;
     width: auto;
     margin-top: -5px;
@@ -611,7 +640,8 @@ body {
 
 .thermal-content h2,
 .plant-content h2,
-.air-content h2 {
+.air-content h2,
+.human-content h2 {
     font-size: 2rem;
     margin-top: -5px;
     margin-left: 5px;
