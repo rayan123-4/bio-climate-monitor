@@ -84,6 +84,9 @@ async function checkCity(city) {
 
         const cityData = data.results[0];
         checkWeather(cityData.latitude, cityData.longitude)
+        const cityName = cityData.name;
+        const countryName = cityData.country;
+        document.querySelector("#TopPlace").textContent = cityName + ", " + countryName;
 
     } catch (error) {
         alert(error.message);
@@ -109,6 +112,15 @@ async function checkWeather(latitude, longitude) {
         const data = await response.json();
         const data1 = await response1.json();
         const data2 = await response2.json();
+
+        // For the city time and date.
+        const dateAndTime = data.current.time.split("T");
+        const cityDate = dateAndTime[0]; // Date
+        const cityTime = dateAndTime[1]; // Time
+
+        // Displaying the city time and date.
+        document.querySelector("#TopDate").textContent = cityDate;
+        document.querySelector("#TopTime").textContent = cityTime;
 
         // API WEATHER DATA.
         const temp = data.current.temperature_2m;
