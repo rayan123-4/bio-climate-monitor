@@ -600,7 +600,7 @@ body {
 .plant-icon,
 .thermal-icon,
 .sun-air-icon,
-.human-icon {
+.human-physio-icon {
     width: 64px;
     height: 64px;
 }
@@ -615,7 +615,7 @@ body {
 .visibility-more,
 .uv-dna-more,
 .barometric-more,
-.join-more,
+.joint-more,
 .respiratory-more {
     cursor: pointer;
     color: var(--link);
