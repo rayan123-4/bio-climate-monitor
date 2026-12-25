@@ -148,7 +148,7 @@ async function checkWeather(latitude, longitude) {
 
         // Bio Stress Human Physiological Stress Data Information.
         document.querySelector("#BarometricResult").textContent = data.current.pressure_msl + "hPa"; // Barometric Pressure And Migraines
-        const mainJointDisplay = document.querSelector("#JointIndexResult").textContent; // Joint
+        const mainJointDisplay = document.querySelector("#JointIndexResult").textContent; // Joint
         const jointRisk = document.querySelector("#JointRiskFactor"); // Joint
 
             jointRisk.classList.remove("risk-normal"); // Normal
