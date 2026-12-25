@@ -126,6 +126,7 @@ async function checkWeather(latitude, longitude) {
         const temp = data.current.temperature_2m;
         const windSpeed = data.current.wind_speed_10m;
         const humidity = data.current.relative_humidity_2m;
+        const pressure = data.current.pressure_msl;
 
         // Variables for the chart min/max temperatures, and the dates.
         const maxTemp = data.daily.temperature_2m_max;
@@ -147,6 +148,59 @@ async function checkWeather(latitude, longitude) {
 
         // Bio Stress Human Physiological Stress Data Information.
         document.querySelector("#BarometricResult").textContent = data.current.pressure_msl + "hPa"; // Barometric Pressure And Migraines
+        const mainJointDisplay = document.querSelector("#JointIndexResult").textContent; // Joint
+        const jointRisk = document.querySelector("#JointRiskFactor"); // Joint
+
+            jointRisk.classList.remove("risk-normal"); // Normal
+            jointRisk.classList.remove("risk-low"); // Low
+            jointRisk.classList.remove("risk-moderate"); // Moderate
+            jointRisk.classList.remove("risk-high"); // High
+            jointRisk.classList.remove("risk-very-high"); // Very High
+
+
+        // For the Joint Main Display and the Risk display.
+        let countTriggers = 0;
+
+        if (pressure < 1008) {
+            countTriggers += 1;
+        } else {
+            countTriggers = countTriggers;
+        }
+
+        if (temp <= 12) {
+            countTriggers += 1;
+        } else {
+            countTriggers = countTriggers;
+        }
+
+        if (humidity >= 75) {
+            countTriggers += 1;
+        } else {
+            countTriggers = countTriggers;
+        }
+
+        if (countTriggers === 1) { // Moderate
+            mainJointDisplay.textContent = "1/3 Triggers";
+            jointRisk.textContent = "Moderate";
+            jointRisk.classList.add("risk-moderate");
+        } else if (countTriggers === 2 || pressure < 1002 && pressure > 995) { // High
+            mainJointDisplay.textContent = "2/3 Triggers";
+            jointRisk.textContent = "High";
+            jointRisk.classList.add("risk-high");
+        } else if (countTriggers === 3 || pressure < 995) { // Very High
+            mainJointDisplay.textContent = "3/3 Triggers";
+            jointRisk.textContent = "Very High";
+            jointRisk.classList.add("risk-very-high");
+        } else if (pressure < 1013 && pressure > 1002 || humidity >= 65 && humidity < 75) { // Low
+            mainJointDisplay.textContent = "0 Triggers";
+            jointRisk.textContent = "Low";
+            jointRisk.classList.add("risk-low");
+        } else { // None
+            mainJointDisplay.textContent = "0 Triggers";
+            jointRisk.textContent = "None";
+            jointRisk.classList.add("risk-normal");
+        }
+
 
         // Bio Stress Air Quality & UV Data Information.
         document.querySelector("#AQIResult").textContent = data2.current.us_aqi; // AQI
