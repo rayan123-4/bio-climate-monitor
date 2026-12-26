@@ -106,7 +106,7 @@ async function checkWeather(latitude, longitude) {
      try {
 
         // Api response data stuff.
-        const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,apparent_temperature,visibility,pressure_msl&hourly=uv_index,vapour_pressure_deficit,soil_moisture_9_to_27cm,temperature_2m,dew_point_2m,soil_temperature_0cm&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=auto&format=json`);
+        const response = await fetch (`${weatherApiUrl}?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,apparent_temperature,visibility,pressure_msl&hourly=uv_index,vapour_pressure_deficit,soil_moisture_9_to_27cm,temperature_2m,dew_point_2m,soil_temperature_0cm,pressure_msl&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&past_days=1&timezone=auto&format=json`);
         const response1 = await fetch (`${surfaceApiUrl}?latitude=${latitude}&longitude=${longitude}&hourly=surface_temperature&timezone=auto&format=json`);
         const response2 = await fetch (`${aqiApiUrl}?latitude=${latitude}&longitude=${longitude}&current=us_aqi&timezone=auto&format=json`);
         const data = await response.json();
@@ -157,6 +157,7 @@ async function checkWeather(latitude, longitude) {
             respiratoryRisk.classList.remove("risk-high"); // High
             respiratoryRisk.classList.remove("risk-very-high"); // Very High
 
+        // Finding the risk factor for the respiratory and airway stress.
         if (aqiIndex > 150 || (temp <= 0 && humidity < 35)) { // Very High
             respiratoryRisk.textContent = "Very High";
             respiratoryRisk.classList.add("risk-very-high");
@@ -209,6 +210,7 @@ async function checkWeather(latitude, longitude) {
             countTriggers = countTriggers;
         }
 
+        // Finding out how many of the triggers are active to find the correct risk factor.
         if (countTriggers === 1) { // Moderate
             mainJointDisplay.textContent = "1/3 Triggers";
             jointRisk.textContent = "Moderate";
@@ -230,6 +232,47 @@ async function checkWeather(latitude, longitude) {
             jointRisk.textContent = "None";
             jointRisk.classList.add("risk-normal");
         }
+
+        // Bio Stress Barometric Pressure Risk Thresholds.
+        const hourlyBarometric = data.hourly.pressure_msl[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]; // Barometric Pressure Hourly
+
+        // Find current hour position in barometric hourly time array.
+        const currentHourBarometric = data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00"); // The array with only the times.
+        const previousDayBarometric = currentHourBarometric - 24; // Last 24h.
+        console.log(currentHourBarometric, previousDayBarometric);
+        const previousBarometricPressure = data.hourly.pressure_msl[previousDayBarometric]; // Pressure reading from 24h ago.
+        console.log(previousBarometricPressure, hourlyBarometric);
+        const barometricDrop = previousBarometricPressure - hourlyBarometric; // Finding the drop.
+        console.log(barometricDrop);
+        const barometricRisk = document.querySelector("#BarometricRiskFactor");
+
+            barometricRisk.classList.remove("risk-normal"); // Normal
+            barometricRisk.classList.remove("risk-low"); // Low
+            barometricRisk.classList.remove("risk-moderate"); // Moderate
+            barometricRisk.classList.remove("risk-high"); // High
+            barometricRisk.classList.remove("risk-very-high"); // Very High
+
+        // Finding the Barometric Pressure and Migraines Risk Level.
+         if (barometricDrop < 2) { // normal
+            barometricRisk.textContent = "Normal";
+            barometricRisk.classList.add("risk-normal");
+        } else if (barometricDrop >= 2 && barometricDrop < 5) { // low
+            barometricRisk.textContent = "Low";
+            barometricRisk.classList.add("risk-low");
+        } else if (barometricDrop >= 5 && barometricDrop < 7.5 ) { // Moderate
+            barometricRisk.textContent = "Moderate";
+            barometricRisk.classList.add("risk-moderate");
+        } else if (barometricDrop >= 7.5 && barometricDrop < 10) { // High
+            barometricRisk.textContent = "High";
+            barometricRisk.classList.add("risk-high");
+        } else if (barometricDrop >= 10) { // Very High
+            barometricRisk.textContent = "Very High";
+            barometricRisk.classList.add("risk-very-high");
+        } else { // Placeholder
+            barometricRisk.textContent = "--";
+        }
+
+
 
 
         // Bio Stress Air Quality & UV Data Information.
