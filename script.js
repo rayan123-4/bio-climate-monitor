@@ -147,6 +147,36 @@ async function checkWeather(latitude, longitude) {
         document.querySelector("#SunriseResult").textContent = data.daily.sunrise[0].split("T")[1]; // Sunrise
 
         // Bio Stress Human Physiological Stress Data Information.
+        document.querySelector("#RespiratoryResult").textContent = data2.current.us_aqi + " AQI"; // AQI (but respiratory main display)
+        const respiratoryRisk = document.querySelector("#RespiratoryRiskFactor"); // Respiratory Risk
+        const aqiIndex = data2.current.us_aqi; // AQI
+
+            respiratoryRisk.classList.remove("risk-normal"); // Normal
+            respiratoryRisk.classList.remove("risk-low"); // Low
+            respiratoryRisk.classList.remove("risk-moderate"); // Moderate
+            respiratoryRisk.classList.remove("risk-high"); // High
+            respiratoryRisk.classList.remove("risk-very-high"); // Very High
+
+        if (aqiIndex > 150 || (temp <= 0 && humidity < 35)) { // Very High
+            respiratoryRisk.textContent = "Very High";
+            respiratoryRisk.classList.add("risk-very-high");
+        } else if (aqiIndex > 100 || (temp <= 5 && humidity < 40) || (temp >= 32 && humidity >= 70)) { // High
+            respiratoryRisk.textContent = "High";
+            respiratoryRisk.classList.add("risk-high");
+        } else if (aqiIndex > 50 || (temp <= 10 && humidity < 45) || (temp >= 28 && humidity >= 65)) { // Moderate
+            respiratoryRisk.textContent = "Moderate";
+            respiratoryRisk.classList.add("risk-moderate");
+        } else if (aqiIndex > 25 || humidity < 35 || humidity > 80) { // Low
+            respiratoryRisk.textContent = "Low";
+            respiratoryRisk.classList.add("risk-low");
+        } else { // Normal
+            respiratoryRisk.textContent = "Normal";
+            respiratoryRisk.classList.add("risk-normal");
+        }
+
+
+
+        // Bio Stress Human Physiological Stress Data Information.
         document.querySelector("#BarometricResult").textContent = data.current.pressure_msl + "hPa"; // Barometric Pressure And Migraines
         const mainJointDisplay = document.querySelector("#JointIndexResult"); // Joint
         const jointRisk = document.querySelector("#JointRiskFactor"); // Joint
@@ -208,7 +238,7 @@ async function checkWeather(latitude, longitude) {
         document.querySelector("#UVDNAResult").textContent = data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")]; // Uv Dna Damage Risk
 
         // If statements for the risk thresholds eg: low/high.
-        const aqiIndex = data2.current.us_aqi;
+        // AQI One is more earlier.
         const visibilityIndex = data.current.visibility;
         const uvDnaIndex = data.hourly.uv_index[data.hourly.time.indexOf(data.current.time.slice(0, 13) + ":00")];
 
