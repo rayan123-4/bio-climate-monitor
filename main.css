@@ -718,3 +718,13 @@ body {
     padding: 8px;
     width: 100%;
 }
+
+/*Bio Stress Learn More Windows.*/
+.leaf-drag {
+    width: 64px;
+    height: 64px;
+}
+
+.all-windows {
+    display: none;
+}

@@ -26,91 +26,215 @@
             <button id="SearchButton" type="button"><b>Search</b></button>
         </form>
     </div>
-    <div id="AllWindows">
+    <div id="AllWindows" class="all-windows">
         <div id="ThermalMores">
             <div id="WindChillWindow" class="wind-chill-window">
-                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <img src="Images/leaf-drag.png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
                 <p id="WindChillClose" class="wind-chill-close">X</p>
                 <div id="WindChillWindowContent" class="wind-chill-window-content">
+                    <h4>1. What it is</h4>
+                    <p>Wind Chill combines air temperature and wind speed to estimate how cold the wind feels.</p>
+                    <h4>2. What the display shows</h4>
+                    <p>It displays the estimated wind-chill temperature.</p>
+                    <h4>3. Risk explanations</h4>
+                    <ul>
+                        <li><b>Normal to Low:</b> Affects comfort; wear an extra layer or a windbreaker.</li>
+                        <li><b>Moderate:</b> Hard to stay warm; exposed skin may feel numb.</li>
+                        <li><b>High to Very High:</b> Risk of frostbite or hypothermia without proper winter gear.</li>
+                    </ul>
                 </div>
             </div>
             <div id="HeatWindow" class="heat-window">
-                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <img src="Images/leaf-drag.png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
                 <p id="HeatClose" class="heat-close">X</p>
                 <div id="HeatWindowContent" class="heat-window-content">
+                    <h4>1. What it is</h4>
+                    <p>Apparent Temperature combines air temperature, humidity and wind speed to show how hot or cold it actually feels.</p>
+                    <h4>2. What the display shows</h4>
+                    <p>It displays the feels-like temperature.</p>
+                    <h4>3. Risk explanations</h4>
+                    <ul>
+                        <li><b>Normal:</b> Comfortable conditions for most outdoor activities.</li>
+                        <li><b>Low (Cold) to Moderate (Warm):</b> Affects comfort; dress for cool or warm weather, as it may be slightly uncomfortable without the right attire.</li>
+                        <li><b>High (Hot):</b> Hard on the body; drink lots of water and take breaks in the shade to avoid overheating.</li>
+                        <li><b>High (Very Cold) to Very High (Very Hot):</b>Risk of hypothermia or heatstroke; limit time outside and ware proper protective gear.</li>
+                    </ul>
                 </div>
             </div>
             <div id="GroundWindow" class="ground-window">
-                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <img src="Images/leaf-drag.png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
                 <p id="GroundClose" class="ground-close">X</p>
                 <div id="groundWindowContent" class="ground-window-content">
+                    <h4>1. What it is</h4>
+                    <p>Ground Surface Temperature estimates how hot or cold the ground and pavement surface are, specifically for your pets safety</p>
+                    <h4>2. What the display shows</h4>
+                    <p>It displays the estimated ground pavement temperature.</p>
+                    <h4>3. Risk explanations</h4>
+                    <ul>
+                        <li><b>None:</b> Ground Temperatures are safe and perfect for walking pets.</li>
+                        <li><b>Low to Moderate:</b> Pavement starts getting warm; stick to grass or shaded paths on longer walks, where pets paws could start to get uncomfortable.</li>
+                        <li><b>High to Very High:</b> Hot pavement can burn pets' paws very quickly; keep your pets off asphalt and bring them inside if it gets too hot.</li>
+                        <li><b>High (Very Cold:</b> Freezing ground can hurt or freeze pet paws; keep walks short and dry their paws afterwards.</thead></li>
+                    </ul>
                 </div>
             </div>
         </div>
         <div id="PlantMores">
             <div id="SoilWindow" class="soilS-window">
-                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <img src="Images/leaf-drag.png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
                 <p id="SoilClose" class="soil-close">X</p>
                 <div id="SoilWindowContent" class="soil-window-content">
+                    <h4>1. What it is</h4>
+                    <p>Soil Moisture estimates how much water is stored around crop root depth (9-27cm).</p>
+                    <h4>2. What the display shows</h4>
+                    <p>It displays the amount of water content in the soil, since it can drastically change due to weather such as rain.</p>
+                    <h4>3. Risk explanations</h4>
+                    <ul>
+                        <li><b>Normal to Low:</b> Soil has enough water for healthy crops; keep up your normal watering routine.</li>
+                        <li><b>Moderate:</b> Soil is starting to dry out; monitor your crops and get ready water soon.</li>
+                        <li><b>High to Very High:</b> Soil is too dry and crops can dry out or stop growing; water your crops as soon as possible.</li>
+                        <li><b>High (Too Wet):</b> Soil is overly soaked and can drown or rot roots; stop watering and let the field drain.</li>
+                    </ul>
                 </div>
             </div>
             <div id="VPDWindow" class="vpd-window">
-                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <img src="Images/leaf-drag.png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
                 <p id="VPDClose" class="vpd-close">X</p>
                 <div id="VPDWindowContent" class="vpd-window-content">
+                    <h4>1. What it is</h4>
+                    <p>Vapour Pressure Deficit (VPD) measures how dry the air is and how fast it pulls water out of your crops.</p>
+                    <h4>2. What the display shows</h4>
+                    <p>It displays the air's drying power in kPa.</p>
+                    <h4>3. Risk explanations</h4>
+                    <ul>
+                        <li><b>Normal:</b> Air moisture is just right for crops to drink and grow; stick to your normal routine.</li>
+                        <li><b>Low:</b> Air is a bit damp, slowing down how fast crops move water; keep an eye on airflow.</li>
+                        <li><b>Moderate:</b> Air is way too damp, stopping crops from drinking properly and raising mold risk; improve airflow.</li>
+                        <li><b>High:</b> Dry air pulls water out of leaves faster than roots can keep up; water your crops and watch for heat stress.</li>
+                    </ul>
                 </div>
             </div>
             <div id="FrostWindow" class="frost-window">
-                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <img src="Images/leaf-drag.png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
                 <p id="FrostClose" class="frost-close">X</p>
                 <div id="FrostWindowContent" class="frost-window-content">
+                    <h4>1. What it is</h4>
+                    <p>Wind Chill combines air temperature and wind speed to estimate how cold the wind feels.</p>
+                    <h4>2. What the display shows</h4>
+                    <p>It displays the estimated wind-chill temperature.</p>
+                    <h4>3. Risk explanations</h4>
+                    <ul>
+                        <li><b>Normal to Low:</b> Affects comfort; wear an extra layer or a windbreaker.</li>
+                        <li><b>Moderate:</b> Hard to stay warm; exposed skin may feel numb.</li>
+                        <li><b>High to Very High:</b>Risk of frostbite or hypothermia without proper winter gear.</li>
+                    </ul>
                 </div>
             </div>
         </div>
         <div id="AirMores">
             <div id="AQIWindow" class="aqi-window">
-                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <img src="Images/leaf-drag.png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
                 <p id="AQIClose" class="aqi-close">X</p>
                 <div id="AQIWindowContent" class="aqi-window-content">
+                    <h4>1. What it is</h4>
+                    <p>Wind Chill combines air temperature and wind speed to estimate how cold the wind feels.</p>
+                    <h4>2. What the display shows</h4>
+                    <p>It displays the estimated wind-chill temperature.</p>
+                    <h4>3. Risk explanations</h4>
+                    <ul>
+                        <li><b>Normal to Low:</b> Affects comfort; wear an extra layer or a windbreaker.</li>
+                        <li><b>Moderate:</b> Hard to stay warm; exposed skin may feel numb.</li>
+                        <li><b>High to Very High:</b>Risk of frostbite or hypothermia without proper winter gear.</li>
+                    </ul>
                 </div>
             </div>
             <div id="VisibilityWindow" class="visibility-window">
-                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <img src="Images/leaf-drag.png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
                 <p id="VisibilityClose" class="visibility-close">X</p>
                 <div id="VisibilityWindowContent" class="visibility-window-content">
+                    <h4>1. What it is</h4>
+                    <p>Wind Chill combines air temperature and wind speed to estimate how cold the wind feels.</p>
+                    <h4>2. What the display shows</h4>
+                    <p>It displays the estimated wind-chill temperature.</p>
+                    <h4>3. Risk explanations</h4>
+                    <ul>
+                        <li><b>Normal to Low:</b> Affects comfort; wear an extra layer or a windbreaker.</li>
+                        <li><b>Moderate:</b> Hard to stay warm; exposed skin may feel numb.</li>
+                        <li><b>High to Very High:</b>Risk of frostbite or hypothermia without proper winter gear.</li>
+                    </ul>
                 </div>
             </div>
             <div id="UVDNAWindow" class="uv-dna-window">
-                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <img src="Images/leaf-drag.png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
                 <p id="UVDNAClose" class="uv-dna-close">X</p>
                 <div id="UVDNAWindowContent" class="uv-dna-window-content">
+                    <h4>1. What it is</h4>
+                    <p>Wind Chill combines air temperature and wind speed to estimate how cold the wind feels.</p>
+                    <h4>2. What the display shows</h4>
+                    <p>It displays the estimated wind-chill temperature.</p>
+                    <h4>3. Risk explanations</h4>
+                    <ul>
+                        <li><b>Normal to Low:</b> Affects comfort; wear an extra layer or a windbreaker.</li>
+                        <li><b>Moderate:</b> Hard to stay warm; exposed skin may feel numb.</li>
+                        <li><b>High to Very High:</b>Risk of frostbite or hypothermia without proper winter gear.</li>
+                    </ul>
                 </div>
             </div>
         </div>
         <div id="HumanMores">
             <div id="BarometricWindow" class="barometric-window">
-               <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+               <img src="Images/leaf-drag.png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
                 <p id="BarometricClose" class="barometric-close">X</p>
                 <div id="BarometricWindowContent" class="barometric-window-content">
+                    <h4>1. What it is</h4>
+                    <p>Wind Chill combines air temperature and wind speed to estimate how cold the wind feels.</p>
+                    <h4>2. What the display shows</h4>
+                    <p>It displays the estimated wind-chill temperature.</p>
+                    <h4>3. Risk explanations</h4>
+                    <ul>
+                        <li><b>Normal to Low:</b> Affects comfort; wear an extra layer or a windbreaker.</li>
+                        <li><b>Moderate:</b> Hard to stay warm; exposed skin may feel numb.</li>
+                        <li><b>High to Very High:</b>Risk of frostbite or hypothermia without proper winter gear.</li>
+                    </ul>
                 </div>
             </div>
             <div id="JointWindow" class="joint-window">
-                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <img src="Images/leaf-drag.png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
                <p id="JointClose" class="joint-close">X</p>
                <div id="JointWindowContent" class="joint-window-content">
+                <h4>1. What it is</h4>
+                    <p>Wind Chill combines air temperature and wind speed to estimate how cold the wind feels.</p>
+                    <h4>2. What the display shows</h4>
+                    <p>It displays the estimated wind-chill temperature.</p>
+                    <h4>3. Risk explanations</h4>
+                    <ul>
+                        <li><b>Normal to Low:</b> Affects comfort; wear an extra layer or a windbreaker.</li>
+                        <li><b>Moderate:</b> Hard to stay warm; exposed skin may feel numb.</li>
+                        <li><b>High to Very High:</b>Risk of frostbite or hypothermia without proper winter gear.</li>
+                    </ul>
                 </div>
             </div>
             <div id="RespiratoryWindow" class="respiratory-window">
-                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <img src="Images/leaf-drag.png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
                 <p id="RespiratoryClose" class="respiratory-close">X</p>
                 <div id="RespiratoryWindowContent" class="respiratory-window-content">
+                    <h4>1. What it is</h4>
+                    <p>Wind Chill combines air temperature and wind speed to estimate how cold the wind feels.</p>
+                    <h4>2. What the display shows</h4>
+                    <p>It displays the estimated wind-chill temperature.</p>
+                    <h4>3. Risk explanations</h4>
+                    <ul>
+                        <li><b>Normal to Low:</b> Affects comfort; wear an extra layer or a windbreaker.</li>
+                        <li><b>Moderate:</b> Hard to stay warm; exposed skin may feel numb.</li>
+                        <li><b>High to Very High:</b>Risk of frostbite or hypothermia without proper winter gear.</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </div>
     <div id="DashboardLayout" class="dashboard-layout">
     <div id="SideBar" class="side-bar">
-        <div id="WeatherBar" class="weather-bar">
+        <div id="WeatherBar" clasjusts="weather-bar">
         <img src="Images/partly-cloudy.png" alt="weather page icon" class="weather-page-icon">
         <p id="WeatherTab">Weather</p>
         </div>
