@@ -828,3 +828,132 @@ if (contentChecker.style.display === "block") {
     weatherContent.style.display = "block";
 }
 
+
+// ALL WINDOWS:
+let windows = ("");
+
+// Code for making the div element draggable:
+document.querySelectorAll(windows).forEach(dragElement);
+
+// Function for making the windows drag and move.
+function dragElement(element) {
+
+    // Tracking elements position.
+    var initialX = 0;
+    var initialY = 0;
+
+    var currentX = 0;
+    var currentY = 0;
+
+    // The if statment that allows the element to be dragged from the header.
+    if (document.getElementById(element.id + "Header")) {
+        document.getElementById(element.id + "Header").onmousedown = startDragging;
+    }
+
+    // Making sure that the only thing that can drag the windows are the header drag image.
+    var headerImg = element.querySelector("img[src*='Images/leaf-dragger.png']");
+    if (headerImg) {
+        headerImg.onmousedown = startDragging;
+    }
+
+    // Function to handle the mouse down event and initiate dragging.
+    function startDragging(e) {
+
+        e = e || window.event;
+
+        e.preventDefault();
+
+        // Making sure window doesn't move randomly.
+        initialX = e.clientX;
+        initialY = e.clientY;
+
+        document.onmouseup = stopDragging;
+        document.onmousemove = elementMove;
+    }
+
+    // Function to handle the dragging of the element.
+    function elementMove(e) {
+
+        e = e || window.event;
+
+        e.preventDefault();
+
+        // Compare the new mouse movement with the previous one.
+        currentX = initialX - e.clientX;
+        currentY = initialY - e.clientY;
+
+        initialX = e.clientX;
+        initialY = e.clientY;
+    }
+
+    // Function to stop the dragging when the mouse button is released.
+    function stopDragging() {
+
+        // Dragging is finished, so remove temporary mouse track.
+        document.onmouseip = null;
+        document.onmousemove = null;
+    }
+}
+
+// Adding event listeners to the open and close buttons.
+function closeWindow(element) {
+    element.style.display = "none";
+}
+
+// Storing the icon.
+var selectedIcon = undefined;
+
+// For selecting the icon.
+function selectIcon(element) {
+    element.classList.add("selected-icon");
+    selectedIcon = element
+}
+
+// For deselecting the icon.
+function deselectIcon(element) {
+    element.classList.remove("selected-icon");
+    selectedIcon = undefined
+}
+
+// Toggle icon selection, so only one icon is selected at a time.
+function handleIconTap(element) {
+  if (selectedIcon === element) {
+    deselectIcon(element)
+  } else {
+    if (selectedIcon) {
+      deselectIcon(selectedIcon);
+    }
+    selectIcon(element)
+  }
+}
+
+// So that all windows can be dragged and opened and closed:
+
+// Find all windows.
+var allWIndow = document.querySelectorAll('[id$="Window"]');
+
+// Go through each window and find mathing icon and close button.
+allWindow.forEach(element =>  {
+
+    // Make every window draggable.
+    dragElement(element);
+
+    var windowName = element.id.replace("Window", "");
+    var allOpen = document.getElementById(windowName + "Open");
+    var allClose = document.getElementById(element.id + "Close");
+
+    // Open window when open button is clicked.
+    if (allOpen) {
+       allOpen.addEventListener("click", function () {
+       openWindow(element);
+    });
+    }
+
+    // Close window when close button is clicked.
+    if (allClose) {
+        allClose.addEventListener("click", function () {
+        closeWindow(element);
+    });
+    }
+
+});
