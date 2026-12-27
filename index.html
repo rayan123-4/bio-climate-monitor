@@ -26,6 +26,88 @@
             <button id="SearchButton" type="button"><b>Search</b></button>
         </form>
     </div>
+    <div id="AllWindows">
+        <div id="ThermalMores">
+            <div id="WindChillWindow" class="wind-chill-window">
+                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <p id="WindChillClose" class="wind-chill-close">X</p>
+                <div id="WindChillWindowContent" class="wind-chill-window-content">
+                </div>
+            </div>
+            <div id="HeatWindow" class="heat-window">
+                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <p id="HeatClose" class="heat-close">X</p>
+                <div id="HeatWindowContent" class="heat-window-content">
+                </div>
+            </div>
+            <div id="GroundWindow" class="ground-window">
+                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <p id="GroundClose" class="ground-close">X</p>
+                <div id="groundWindowContent" class="ground-window-content">
+                </div>
+            </div>
+        </div>
+        <div id="PlantMores">
+            <div id="SoilWindow" class="soilS-window">
+                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <p id="SoilClose" class="soil-close">X</p>
+                <div id="SoilWindowContent" class="soil-window-content">
+                </div>
+            </div>
+            <div id="VPDWindow" class="vpd-window">
+                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <p id="VPDClose" class="vpd-close">X</p>
+                <div id="VPDWindowContent" class="vpd-window-content">
+                </div>
+            </div>
+            <div id="FrostWindow" class="frost-window">
+                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <p id="FrostClose" class="frost-close">X</p>
+                <div id="FrostWindowContent" class="frost-window-content">
+                </div>
+            </div>
+        </div>
+        <div id="AirMores">
+            <div id="AQIWindow" class="aqi-window">
+                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <p id="AQIClose" class="aqi-close">X</p>
+                <div id="AQIWindowContent" class="aqi-window-content">
+                </div>
+            </div>
+            <div id="VisibilityWindow" class="visibility-window">
+                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <p id="VisibilityClose" class="visibility-close">X</p>
+                <div id="VisibilityWindowContent" class="visibility-window-content">
+                </div>
+            </div>
+            <div id="UVDNAWindow" class="uv-dna-window">
+                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <p id="UVDNAClose" class="uv-dna-close">X</p>
+                <div id="UVDNAWindowContent" class="uv-dna-window-content">
+                </div>
+            </div>
+        </div>
+        <div id="HumanMores">
+            <div id="BarometricWindow" class="barometric-window">
+               <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <p id="BarometricClose" class="barometric-close">X</p>
+                <div id="BarometricWindowContent" class="barometric-window-content">
+                </div>
+            </div>
+            <div id="JointWindow" class="joint-window">
+                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+               <p id="JointClose" class="joint-close">X</p>
+               <div id="JointWindowContent" class="joint-window-content">
+                </div>
+            </div>
+            <div id="RespiratoryWindow" class="respiratory-window">
+                <img src="Images/leaf-drag-png" alt="leaf dragger icon" id="LeafDrag" class="leaf-drag">
+                <p id="RespiratoryClose" class="respiratory-close">X</p>
+                <div id="RespiratoryWindowContent" class="respiratory-window-content">
+                </div>
+            </div>
+        </div>
+    </div>
     <div id="DashboardLayout" class="dashboard-layout">
     <div id="SideBar" class="side-bar">
         <div id="WeatherBar" class="weather-bar">
@@ -163,9 +245,9 @@
                         <p>Wind Chill</p>
                         <div class="card-spacer">
                         <h2 id="WindChillResult">--</h2>
-                        <h3 id="ChillRiskFactor">--</h3>
+                        <h3 id="WindChillRiskFactor">--</h3>
                     </div>
-                        <p id="ChillMore" class="chill-more">Learn more ➔</p>
+                        <p id="WindChillMore" class="chill-more">Learn more ➔</p>
                     </div>
                     </div>
                     <div id="HeatIndex" class="heat-index">
@@ -208,7 +290,7 @@
                         <p id="SoilMore" class="soil-more">Learn more ➔</p>
                     </div>
                     </div>
-                    <div id="VPDIndex" class="VPD-index">
+                    <div id="VPDIndex" class="vpd-index">
                         <img src="Images/vpd.png" alt="vapour pressure deficit" class="VPD-icon">
                         <div class="VPD-display">
                         <p style="width: 200px;">Vapour Pressure Deficit</p>
@@ -216,7 +298,7 @@
                         <h2 id="VPDIndexResult">--</h2>
                         <h3 id="VPDRiskFactor">--</h3>
                     </div>
-                        <p id="VPDMore" class="VPD-more">Learn more ➔</p>
+                        <p id="VPDMore" class="vpd-more">Learn more ➔</p>
                     </div>
                     </div>
                     <div id="FrostIndex" class="frost-index">
@@ -237,7 +319,7 @@
             <details open>
                 <summary><span class="span5"><img src="Images/sun-air.png" alt="sun air icon" class="sun-air-icon"><span class="span6">Air Quality & UV</span></span></summary>
                 <div id="AirContent" class="air-content">
-                    <div id="AQIIndex" class="AQI-index">
+                    <div id="AQIIndex" class="aqi-index">
                         <img src="Images/aqi.png" alt="Air Quality Index " class="aqi-icon" style="width: 80px; height: 80px; margin-top: -10px; margin-left: -10px;">
                         <div class="aqi-display">
                         <p>Air Quality Index (AQI)</p>
@@ -275,7 +357,7 @@
         </div>
         <div id="HumanFolder" class="human-folder" style="margin-top: 15px;">
             <details open>
-                <summary><span class="span7"><img src="Images/human.png" alt="human physio icon" class="human-physio-icon" style="margin-bottom: 8px;"><span class="span8">Human Physiological Stress</span></span></summary>
+                <summary><span class="span7"><img src="Images/human.png" alt="human physio icon" class="human-physio-icon" style="margin-bottom: 8px; margin-top: -2px;"><span class="span8">Human Physiological Stress</span></span></summary>
                 <div id="HumanContent" class="human-content">
                     <div id="BarometricIndex" class="barometric-index">
                         <img src="Images/barometric.png" alt="Barometric Index " class="barometric-icon" style="width: 80px; height: 80px; margin-top: -10px; margin-left: -10px;">

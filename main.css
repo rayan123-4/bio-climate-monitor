@@ -533,7 +533,7 @@ body {
 
 .wind-chill,
 .soil-index,
-.AQI-index,
+.aqi-index,
 .barometric-index {
     display: grid;
     grid-template-columns: 64px 1fr ;
@@ -552,7 +552,7 @@ body {
 }
 
 .heat-index,
-.VPD-index,
+.vpd-index,
 .visibility-index,
 .joint-index {
     display: grid;
@@ -609,7 +609,7 @@ body {
 .heat-more,
 .ground-more,
 .soil-more,
-.VPD-more,
+.vpd-more,
 .frost-more,
 .aqi-more,
 .visibility-more,

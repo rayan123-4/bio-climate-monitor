@@ -530,7 +530,7 @@ async function checkWeather(latitude, longitude) {
         document.querySelector("#WindChillResult").textContent = Math.round(windChill) + "°C"; // Wind Chill Temperature
 
         // If statements for the thermal block, risks.
-        const chillRisk = document.querySelector("#ChillRiskFactor"); // Wind Chill Risk Level
+        const chillRisk = document.querySelector("#WindChillRiskFactor"); // Wind Chill Risk Level
         const heatRisk = document.querySelector("#HeatRiskFactor"); // Apparent Temp Risk Level
         const groundRisk = document.querySelector("#GroundRiskFactor"); // Ground Temp Risk Level
 
@@ -851,7 +851,7 @@ function dragElement(element) {
     }
 
     // Making sure that the only thing that can drag the windows are the header drag image.
-    var headerImg = element.querySelector("img[src*='Images/leaf-dragger.png']");
+    var headerImg = element.querySelector("img[src*='Images/leaf-drag.png']");
     if (headerImg) {
         headerImg.onmousedown = startDragging;
     }
@@ -939,7 +939,7 @@ allWindow.forEach(element =>  {
     dragElement(element);
 
     var windowName = element.id.replace("Window", "");
-    var allOpen = document.getElementById(windowName + "Open");
+    var allOpen = document.getElementById(windowName + "More");
     var allClose = document.getElementById(element.id + "Close");
 
     // Open window when open button is clicked.
