@@ -828,12 +828,7 @@ if (contentChecker.style.display === "block") {
     weatherContent.style.display = "block";
 }
 
-
-// ALL WINDOWS:
-let windows = ("#WindChillWindow", "#HeatWindow", "#GroundWindow", "#SoilWindow", "#VPDWindow","#FrostWindow", "#AQIWindow", "#VisibilityWindow", "#UVDNAWindow", "#BarometricWindow", "#JointWindow", "#RespiratoryWindow");
-
-// Code for making the div element draggable:
-document.querySelectorAll(windows).forEach(dragElement);
+// WINDOWS CODE:
 
 // Function for making the windows drag and move.
 function dragElement(element) {
@@ -884,6 +879,33 @@ function dragElement(element) {
 
         initialX = e.clientX;
         initialY = e.clientY;
+
+        // And Calculating the next position first so the boundaries can be appliied before the element moves.
+        var newTop = element.offsetTop - currentY;
+        var newLeft = element.offsetLeft - currentX;
+
+        // TOP
+        if (newTop < 0) {
+            newTop = 0;
+        }
+
+        // BOTTOM
+        if (newTop > window.innerHeight - element.offsetHeight) {
+            newTop = window.innerHeight - element.offsetHeight;
+        }
+
+        // LEFT
+        if (newLeft < 0) {
+            newLeft = 0;
+        }
+
+        // RIGHT
+        if (newLeft > window.innerWidth - element.offsetWidth) {
+            newLeft = window.innerWidth - element.offsetWidth;
+        }
+
+        element.style.top = newTop + "px";
+        element.style.left = newLeft + "px";
     }
 
     // Function to stop the dragging when the mouse button is released.
@@ -896,6 +918,10 @@ function dragElement(element) {
 }
 
 // Adding event listeners to the open and close buttons.
+function openWindow(element) {
+    element.style.display = "block";
+}
+
 function closeWindow(element) {
     element.style.display = "none";
 }
@@ -940,7 +966,7 @@ allWindow.forEach(element =>  {
 
     var windowName = element.id.replace("Window", "");
     var allOpen = document.getElementById(windowName + "More");
-    var allClose = document.getElementById(element.id + "Close");
+    var allClose = document.getElementById(windowName + "Close");
 
     // Open window when open button is clicked.
     if (allOpen) {

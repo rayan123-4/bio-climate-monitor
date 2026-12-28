@@ -723,8 +723,24 @@ body {
 .leaf-drag {
     width: 64px;
     height: 64px;
+    cursor: pointer;
 }
 
-.all-windows {
+.all-windows [id$="Window"] {
     display: none;
+    position: absolute;
+    width: 600px;
+    height: 500px;
+    z-index: 1000;
+    background: var(--part);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.all-windows [id$="Content"] {
+
+}
+
+.all-windows [id$="Close"] {
+
 }
