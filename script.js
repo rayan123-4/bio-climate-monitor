@@ -830,7 +830,7 @@ if (contentChecker.style.display === "block") {
 
 
 // ALL WINDOWS:
-let windows = ("");
+let windows = ("#WindChillWindow", "#HeatWindow", "#GroundWindow", "#SoilWindow", "#VPDWindow","#FrostWindow", "#AQIWindow", "#VisibilityWindow", "#UVDNAWindow", "#BarometricWindow", "#JointWindow", "#RespiratoryWindow");
 
 // Code for making the div element draggable:
 document.querySelectorAll(windows).forEach(dragElement);
@@ -890,7 +890,7 @@ function dragElement(element) {
     function stopDragging() {
 
         // Dragging is finished, so remove temporary mouse track.
-        document.onmouseip = null;
+        document.onmouseup = null;
         document.onmousemove = null;
     }
 }
@@ -930,7 +930,7 @@ function handleIconTap(element) {
 // So that all windows can be dragged and opened and closed:
 
 // Find all windows.
-var allWIndow = document.querySelectorAll('[id$="Window"]');
+var allWindow = document.querySelectorAll('[id$="Window"]');
 
 // Go through each window and find mathing icon and close button.
 allWindow.forEach(element =>  {
