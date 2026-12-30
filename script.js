@@ -993,11 +993,11 @@ allWindow.forEach(element =>  {
 // Earth And Hazards Three.js movable Earth.
 
 // Setting up the scene and camera.
-const w = 560;
-const h = 400;
+const w = 660;
+const h = 500;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera (75, w / h, 0.1, 1000);
-camera.position.z = 5;
+camera.position.z = 1.8; // How far away the earth is to screen.
 const renderer = new THREE.WebGLRenderer({ antialias: true }); //  Antialias helps earth be more spherical.
 renderer.setSize(w, h);
 document.querySelector("#EarthGlobe").appendChild(renderer.domElement)
@@ -1023,7 +1023,7 @@ earthGroup.add(earthMesh);
 const stars = getStarfield({numStars: 2000});
 scene.add(stars);
 
-const hemiLight = new THREE.HemisphereLight(0xffffff, 0x000000, 1.0);
+const hemiLight = new THREE.HemisphereLight(0xffffff, 0x000000, 2.0);
 scene.add(hemiLight);
 
 let isSpinning = true;
@@ -1033,8 +1033,8 @@ function animate() {
     requestAnimationFrame(animate);
 
     if (isSpinning) {
-        earthMesh.rotation.x += 0.002;
-        earthMesh.rotation.y += 0.002;
+        earthMesh.rotation.x += 0.001;
+        earthMesh.rotation.y += 0.001;
     }
     renderer.render(scene, camera);
 }

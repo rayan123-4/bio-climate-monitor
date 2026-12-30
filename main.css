@@ -781,3 +781,28 @@ body {
         transform: scale(1);
     }
 }
+
+
+/*THE EARTH AND HAZARDS WINDOW.*/
+.earth-content {
+    background: var(--part);
+    border: none;
+    border-radius: 12px;
+    height: auto;
+    margin-top: 20px;
+    width: 1285px;
+    padding: 20px;
+}
+
+.earth-page {
+    padding: 20px;
+    background: var(--card);
+    width: 660px;
+    height: 500px;
+    border-radius: 12px;
+}
+
+.earth-globe canvas {
+    border-radius: 12px;
+    background: var(--part);
+}
