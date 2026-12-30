@@ -1001,3 +1001,10 @@ camera.position.z = 5;
 const renderer = new THREE.WebGLRenderer({ antialias: true }); //  Antialias helps earth be more spherical.
 renderer.setSize(w, h);
 document.querySelector("#EarthGlobe").appendChild(renderer.domElement)
+
+// Creating the Earth's shape and texture.
+const earthGroup = new THREE.Group();
+earthGroup.rotation.z = -23.4 * Math.PI / 180;
+scene.add(earthGroup);
+new OrbitControls(camera, renderer.domElement);
+const loader = new THREE.TextureLoader();
