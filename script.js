@@ -1,5 +1,10 @@
 // bio-climate-monitor JAVASCRIPT.
 
+// Three.js imports.
+import * as THREE from "three";
+import { OrbitControls } from "jsm/controls/OrbitControls.js";
+import getStarfield from "./getStarfield.js";
+
 // Api Url's.
 const cityApiUrl = "https://geocoding-api.open-meteo.com/v1/search";
 const weatherApiUrl = "https://api.open-meteo.com/v1/forecast";
@@ -983,3 +988,16 @@ allWindow.forEach(element =>  {
     }
 
 });
+
+
+// Earth And Hazards Three.js movable Earth.
+
+// Setting up the scene and camera.
+const w = 560;
+const h = 400;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera (75, w / h 0.1, 1000);
+camera.position.z = 5;
+const renderer = new THREE.WebGLRenderer({ antialias: true }); //  Antialias helps earth be more spherical.
+renderer.setSize(w, h);
+document.querySelector("#EarthGlobe").appendChild(renderer.domElement)

@@ -8,7 +8,15 @@
         <title>bio-climate-monitor</title>
         <link rel="stylesheet" href="main.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
-        <script src="script.js" defer></script>
+        <script type="module" src="script.js" defer></script>
+        <script type="importmap">
+            {
+                "imports": {
+                    "three": "https://cdn.jsdelivr.net/npm/three@0.161/build/three.module.js",
+                    "jsm/": "https://cdn.jsdelivr.net/npm/three@0.161/examples/jsm/"
+                }
+            }
+        </script>
     </head>
 
     <body>
@@ -408,6 +416,11 @@
 
 
     <div id="EarthContent" class="earth-content">
+        <h2>Earth & Hazards</h2>
+        <div id="EarthPage" class="earth-page">
+            <div id="EarthGlobe" class="earth-globe">
+            </div>
+        </div>
 
     </div>
 
