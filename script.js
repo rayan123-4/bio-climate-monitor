@@ -999,7 +999,7 @@ maptilersdk.config.apiKey = "1fOxYCGRZneDbuYStDHp";
 // Creating the MapTiler map and the styling for the Earth Textures.
 const newMap = new maptilersdk.Map({
     container: document.getElementById("EarthGlobe"),
-    style: "hybrid"
+    style: maptilersdk.MapStyle.HYBRID
 });
 
 
