@@ -996,6 +996,16 @@ allWindow.forEach(element =>  {
 // Adding Configuration for the MapTiler api Key.
 maptilersdk.config.apiKey = "1fOxYCGRZneDbuYStDHp";
 
+// Creating the MapTiler map and the styling for the Earth Textures.
+const newMap = new maptilersdk.Map({
+    container: document.getElementById("EarthGlobe"),
+    style: "hybrid"
+});
+
+
+
+
+
 // Setting up the scene and camera.
 const w = 660;
 const h = 500;
