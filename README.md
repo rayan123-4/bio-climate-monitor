@@ -82,4 +82,4 @@ git clone https://github.com/rayan123-4/My-WebOS-Stardance
 7. Ground Pavement Temp pet risk refrence - https://www.four-paws.org.au/our-stories/publications-guides/hot-asphalt-a-danger-to-your-dogs-paws
 8. Soil Moisture risk refrence - https://www.pubs.ext.vt.edu/BSE/BSE-339/BSE-339.html
 9. AQI Api Url - https://air-quality-api.open-meteo.com/v1/air-quality
-10. Three.js Texture - https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/
+10. Three.js Texture - https://www.maptiler.com/
