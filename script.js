@@ -1000,7 +1000,7 @@ maptilersdk.config.apiKey = "1fOxYCGRZneDbuYStDHp";
 const newMap = new maptilersdk.Map({
     container: document.getElementById("EarthGlobe"), // Connecting to the html.
     style: maptilersdk.MapStyle.HYBRID, // The Specific Hybrid styling of the earth textures.
-    projection: "globe" // Rendering the styling on the sphere globe.
+    projection: "globe" // Rendering the map as a 3D globe instead of a flat map.
 });
 
 
