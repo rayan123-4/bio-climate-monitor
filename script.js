@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "jsm/controls/OrbitControls.js";
 import getStarfield from "./getStarfield.js";
+import * as maptilersdk from "https://cdn.maptiler.com/maptiler-sdk-js/v5.1.0/maptiler-sdk.min.mjs";
 
 // Api Url's.
 const cityApiUrl = "https://geocoding-api.open-meteo.com/v1/search";
@@ -992,6 +993,9 @@ allWindow.forEach(element =>  {
 
 // Earth And Hazards Three.js movable Earth.
 
+// Adding Configuration for the MapTiler api Key.
+maptilersdk.config.apiKey = "1fOxYCGRZneDbuYStDHp";
+
 // Setting up the scene and camera.
 const w = 660;
 const h = 500;
@@ -1009,7 +1013,7 @@ scene.add(earthGroup);
 new OrbitControls(camera, renderer.domElement);
 const loader = new THREE.TextureLoader();
 const geometry = new THREE.IcosahedronGeometry(1, 12);
-const earthTexture = loader.load("Images/8k_earth_daymap.jpg");
+const earthTexture = loader.load("Images/8k_earth_daymap1.jpg");
 earthTexture.colorSpace = THREE.SRGBColorSpace;
 const material = new THREE.MeshStandardMaterial({
     map: earthTexture,
