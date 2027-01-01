@@ -988,14 +988,19 @@ allWindow.forEach(element =>  {
 });
 
 
-// Earth And Hazards Three.js movable Earth.
+// Earth And Hazards MapTilerGlobe.
 
 // Adding Configuration for the MapTiler api Key.
 maptilersdk.config.apiKey = "1fOxYCGRZneDbuYStDHp";
 
 // Creating the MapTiler map.
 const newMap = new maptilersdk.Map({
-    container: document.getElementById("EarthGlobe"), // Connecting to the html.
-    style: maptilersdk.MapStyle.HYBRID, // The Specific Hybrid styling of the earth textures.
-    projection: "globe" // Rendering the map as a 3D globe instead of a flat map.
-});
+container: document.getElementById("EarthGlobe"), // Connecting to the html.
+style: maptilersdk.MapStyle.SATELLITE, // The Specific Map Tiler Satellite styling of the basic earth textures.
+projection: "globe" // Rendering the map as a 3D globe instead of a flat map.
+}).on("click", (event) => {event.lngLat}); // Map Tiler's version of an event Listener for the map, and asking the specific event information for long and lat from the click.
+
+console.log(event.lngLat);
+
+// Allowing for the globe to have a location marker/pin, so that people can tap a place and it pops up with the data.
+const newMarker = new maptilersdk.Marker().setLngLat([174.7633, -41.2865]).addTo(newMap) // Longitude and latitude, then adding pin to map.

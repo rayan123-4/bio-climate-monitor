@@ -807,3 +807,8 @@ body {
     background: var(--part);
     cursor: grab;
 }
+
+.earth-globe {
+    width: 660px;
+    height: 500px;
+}
