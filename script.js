@@ -96,7 +96,7 @@ async function checkCity(city) {
     }
 }
 
-// Weather result api function.
+// Weather result api function, checking the weather through latitude, longitude rather than the city name itself.
 async function checkWeather(latitude, longitude) {
 
     // To reset the perfect day checker.
@@ -1010,5 +1010,12 @@ projection: "globe" // Rendering the map as a 3D globe instead of a flat map.
 // Allowing for the globe to have a location marker/pin, so that people can tap a place and it pops up with the data.
 const newMarker = new maptilersdk.Marker().setLngLat([globeLongitude, globeLatitude]).addTo(newMap) // Longitude and latitude, then adding pin to map.
 
-// Map Tiler's version of an event Listener for the map, and asking the specific event information for long and lat from the click.
+// Map Tiler's version of an event Listener for the map, and asking the specific event information for long and lat from the click, then setting the marker at that position (longitude/latitude).
 newMap.on("click", (event) => {event.lngLat; globeLongitude = event.lngLat.lng; globeLatitude = event.lngLat.lat; newMarker.setLngLat([globeLongitude, globeLatitude]);});
+
+// Function to find the closest city to the longitude/latitude pin.
+async function reverseGeocode(longitude, latitude) {
+    try {
+        const maptilerResponse = await fetch();
+    }
+}
