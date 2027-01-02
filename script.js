@@ -1011,4 +1011,4 @@ projection: "globe" // Rendering the map as a 3D globe instead of a flat map.
 const newMarker = new maptilersdk.Marker().setLngLat([globeLongitude, globeLatitude]).addTo(newMap) // Longitude and latitude, then adding pin to map.
 
 // Map Tiler's version of an event Listener for the map, and asking the specific event information for long and lat from the click.
-newMap.on("click", (event) => {event.lngLat; globeLongitude = event.lngLat.lng; globeLatitude = event.lngLat.lat;});
+newMap.on("click", (event) => {event.lngLat; globeLongitude = event.lngLat.lng; globeLatitude = event.lngLat.lat; newMarker.setLngLat([globeLongitude, globeLatitude]);});
